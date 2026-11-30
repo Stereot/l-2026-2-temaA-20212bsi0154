@@ -1,0 +1,1 @@
+# Dependências do projeto. As versões serão fixadas (pacote==x.y.z) quando forem instaladas.
