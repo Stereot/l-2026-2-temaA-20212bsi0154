@@ -24,3 +24,13 @@
 - Arquivos produzidos pela IA: `src/markov.py`, `src/__init__.py`, `tests/test_markov.py`, `requirements.txt` (versões fixadas).
 - O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
 - Como foi verificado: `pytest` reproduz todos os valores da Tabela 1 com erro < 1e-6; métodos independentes concordam até 1e-10. (o autor deve conferir à mão ao menos π e m14)
+
+## 3. 03/12/2026 — download, congelamento e Etapas 1 a 7
+- Ferramenta/modelo: Claude Code (Claude Opus 5.5, `claude-opus-5-5`).
+- Etapa/seção: Seção 5 (aquisição e congelamento), Etapas 1 a 7, `run_all.py`, `README.md`.
+- Finalidade: código e execução (download dos dados).
+- Prompt (texto integral): o mesmo do item 2 ("avance o trabalho de Markov no repositório").
+- Resumo das respostas: `src/download.py` baixou uma única vez os 78 municípios (2015–2025) e a lista do IBGE e gravou `data/MANIFEST.txt` com data/hora, URL, linhas e SHA-256 (03/12/2026, 10:51–10:54); `src/dados.py` (leitura, conferência dos hashes, deduplicação pela `versao_modelo` mais recente, lacuna = semanas a mais de 7 dias); `src/etapa1.py` a `src/etapa7.py` e `run_all.py`; escolha provisória de Vitória como segundo município (elegível: 573 transições, 294/139/48/93 semanas por nível).
+- Arquivos produzidos pela IA: `src/download.py`, `src/dados.py`, `src/etapa1.py` a `src/etapa7.py`, `run_all.py`, `README.md`, conteúdo de `data/` (baixado pelo script) e de `results/` (gerado pelo `run_all.py`).
+- O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor; confirmar ou trocar Vitória)
+- Como foi verificado: as asserções das verificações obrigatórias de cada etapa (somas de níveis e de transições, linhas estocásticas, três métodos de π concordando até 1e-10, traço/determinante, P^52 por dois caminhos, Kac, M por sistemas e por Z, B1 = 1, previsões somando 1) passam em `python run_all.py`; `pytest` com 14 testes passando. Ainda falta a conferência humana com o site do InfoDengue (Canal 2) e com o boletim da Sesa (Canal 3).
