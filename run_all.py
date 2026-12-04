@@ -5,7 +5,7 @@ Uso: python run_all.py
 # [IA] Claude Code (claude-opus-5-5) – 2026-12-03 – orquestração das etapas
 import time
 
-from src import dados, etapa1, etapa2, etapa3, etapa4, etapa5, etapa6, etapa7, etapa8
+from src import dados, etapa1, etapa2, etapa3, etapa4, etapa5, etapa6, etapa7, etapa8, tabelas_latex
 
 
 def main():
@@ -20,6 +20,7 @@ def main():
     etapa6.main(Cs)
     etapa7.main()
     etapa8.main(aud)
+    tabelas_latex.main()
     print(f"Concluído em {time.time() - t0:.1f} s.")
 
 
