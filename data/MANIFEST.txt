@@ -81,3 +81,5 @@ ibge_municipios_es.json | 78 | 1d410301e1c206850408842db20be3b112b96da551971b5f3
 3205176.csv | 574 | e99c9aebab6233a86ee805b73f53859d3cb8c142df01a0751e50369246e54b10 | https://info.dengue.mat.br/api/alertcity?geocode=3205176&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025
 3205200.csv | 574 | c35520687b2dc529a6400bbe7e5ba012a24677ce35ef996c8f6d9f0223c330e3 | https://info.dengue.mat.br/api/alertcity?geocode=3205200&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025
 3205309.csv | 574 | 82485992d43df6111ccc114ab8fbad5606add8d110b02454307986181428d80b | https://info.dengue.mat.br/api/alertcity?geocode=3205309&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025
+# Censo 2022 baixado em 2026-12-04T15:20:07-03:00
+censo2022_populacao_es.json | 78 | 05fe7fb5efb0a4c6dbf0cc512cf715af63ccf9aa946b20b2b89f3c0410a8ee71 | https://apisidra.ibge.gov.br/values/t/4709/n6/in%20n3%2032/v/93/p/2022
