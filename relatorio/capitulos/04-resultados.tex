@@ -1,0 +1,114 @@
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – rascunho do capítulo 4 (texto sobre os números de results/); revisar e declarar no Apêndice A
+\chapter{Resultados}\label{cap:resultados}
+
+Todos os números deste capítulo saem dos arquivos de \texttt{results/}; as tabelas são geradas por \texttt{src/tabelas\_latex.py}. Cada seção corresponde a uma etapa do enunciado.
+
+\section{E1 --- Auditoria dos dados}
+
+Os 78 municípios têm as 574 semanas esperadas entre 4 de janeiro de 2015 e 28 de dezembro de 2025, nenhuma lacuna e nenhuma duplicata; cada um tem, portanto, 573 transições válidas (Tabela~\ref{tab:e1}). As três verificações obrigatórias passaram em todos os municípios: a soma das semanas por nível é igual ao número de semanas com nível; o total da matriz de contagem é igual a uma contagem direta, feita por outro caminho; e nenhum par de semanas a sete dias foi marcado como lacuna (\texttt{e1\_verificacoes.csv}).
+
+A coluna \texttt{versao\_modelo} tem 150 valores distintos por município, todos datas de execução entre 2023 e 2026. Ela indica quando cada semana foi recalculada, e não uma mudança de regra; ainda assim, mostra que semanas antigas são reprocessadas, o que justifica o congelamento.
+
+\input{tabelas/t_e1_auditoria}
+
+\begin{figure}[htbp]
+\centering
+\caption{Nível de alerta semanal de Serra, 2015--2025}\label{fig:e1-serra}
+\includegraphics[width=\textwidth]{e1_serra_niveis.png}
+\fonte{Elaborada pelo autor a partir de dados do InfoDengue.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\caption{Fração de semanas com nível maior ou igual a 3, por município e ano}\label{fig:e1-mapa}
+\includegraphics[width=\textwidth]{e1_mapa_calor.png}
+\fonte{Elaborada pelo autor a partir de dados do InfoDengue.}
+\end{figure}
+
+\section{E2 --- Estimação da matriz de transição}
+
+As Tabelas~\ref{tab:e2-serra}, \ref{tab:e2-vitoria} e~\ref{tab:e2-es} trazem $\hat P$ com os erros-padrão. Nas três, a diagonal domina: em Serra, $\hat p_{11}=0{,}945$ e $\hat p_{44}=0{,}918$, ou seja, uma semana verde ou vermelha tende a ser seguida por outra igual. O nível 3 é o menos estável ($\hat p_{33}=0{,}692$ em Serra) e também o menos observado ($n_3=39$), por isso tem os maiores erros-padrão. Em Serra a transição $4\to3$ nunca ocorreu ($n_{43}=0$), de modo que $\hat p_{43}=0$; a saída do vermelho se dá quase sempre direto para o verde (7 das 8 saídas). Com Laplace ($\alpha=1$), essa entrada passa a $1/102\approx0{,}0098$ e as demais mudam no máximo na terceira casa (\texttt{e2\_P\_laplace\_*.csv}).
+
+\input{tabelas/t_e2_P_serra}
+\input{tabelas/t_e2_P_vitoria}
+\input{tabelas/t_e2_P_es}
+
+\section{E3 --- Distribuição estacionária}
+
+Os três métodos (sistema linear com normalização, método das potências e autovetor à esquerda) concordam até $1{,}6\times10^{-15}$ na norma~1, e o resíduo $\|\pi\hat P-\pi\|_1$ é da ordem de $10^{-17}$ (Tabela~\ref{tab:e3}). Em todas as matrizes $\hat P^2>0$, bem abaixo do limite de Wielandt ($k\le10$), logo as matrizes são primitivas e $\pi$ é única. Em Serra, $\pi=(0{,}538;\ 0{,}223;\ 0{,}068;\ 0{,}171)$: no longo prazo, cerca de 17\% das semanas ficariam em vermelho. A diferença para a frequência empírica é de $0{,}0027$ na norma~1, o que era esperado, pois $\pi$ de uma matriz de máxima verossimilhança reproduz quase exatamente as frequências da própria série. O método das potências precisou de 201 a 278 iterações conforme o vetor inicial; Vitória, com o maior $|\lambda_2|$, foi a mais lenta.
+
+\input{tabelas/t_e3_pi}
+
+\section{E4 --- Espectro e velocidade de convergência}
+
+Os autovalores estão na Tabela~\ref{tab:e4}. Todos satisfazem $|\lambda|\le1$ (Proposição~\ref{prop:espectro}); o traço e o determinante coincidem com a soma e o produto dos autovalores a menos de $2{,}3\times10^{-15}$. Em Serra, $\lambda_2$ e $\lambda_3$ são complexos conjugados ($0{,}879\pm0{,}023i$): a aproximação de $\pi$ tem uma pequena componente oscilatória, de período $2\pi/\arg\lambda_2\approx241$ semanas, desprezível frente ao amortecimento. As meias-vidas ficam entre 5,4 (Serra) e 7,5 semanas (Vitória): a informação sobre o nível de hoje perde metade do peso em um mês e meio a dois meses. A Figura~\ref{fig:e4-conv} confirma que $\|e_i\hat P^n-\pi\|_1$ cai à taxa $|\lambda_2|^n$, como prevê a Proposição~\ref{prop:decomposicao}.
+
+$\hat P^{52}$ calculada por quadrados sucessivos e por diagonalização difere em no máximo $1{,}8\times10^{-13}$; os números de condição $\kappa_1(V)$ ficam entre 5,0 e 6,4, valores baixos, o que explica a boa concordância.
+
+\input{tabelas/t_e4_espectro}
+
+\begin{figure}[htbp]
+\centering
+\caption{Distância $\|e_i\hat P^n-\pi\|_1$ em escala logarítmica e reta de inclinação $|\lambda_2|^n$}\label{fig:e4-conv}
+\includegraphics[width=0.85\textwidth]{e4_convergencia.png}
+\fonte{Elaborada pelo autor a partir de dados do InfoDengue.}
+\end{figure}
+
+\section{E5 --- Permanência e primeira passagem}
+
+A permanência média prevista no nível $i$ é $1/(1-\hat p_{ii})$. Em Serra, uma vez no vermelho, a cadeia fica em média 12,25 semanas, valor igual à média das 8 corridas observadas (Tabela~\ref{tab:e5-perm}). A igualdade das médias é quase uma identidade algébrica: $\hat p_{ii}$ é estimado com as mesmas corridas, e as médias só divergem quando há corridas censuradas no início ou no fim da série (nível 2 de Serra e Vitória; nível 1 do ES). O teste real do modelo é a forma da distribuição: a cadeia implica durações geométricas, e a Figura~\ref{fig:e5-corridas} compara o histograma das corridas no nível 4 com essa distribuição. Com 8 corridas, a comparação é apenas indicativa.
+
+Os tempos médios de primeira passagem foram calculados por dois caminhos (sistemas \eqref{eq:passagem} para cada destino e matriz fundamental $Z=(I-\hat P+\mathbf{1}\pi)^{-1}$), que diferem em menos de $2\times10^{-13}$; a fórmula de Kac $m_{jj}=1/\pi_j$ vale até $3\times10^{-14}$. Em Serra, partindo do verde, o primeiro vermelho chega em média em $m_{14}=60{,}8$ semanas (14 partidas observadas, média 64,4), e do vermelho ao verde são $m_{41}=14{,}2$ semanas (observado: 14,6) (Tabela~\ref{tab:e5-pass}). No ES agregado o modelo subestima $m_{14}$ (73,9 contra 85,96 observados), sinal de que agregar municípios heterogêneos numa só cadeia distorce os tempos.
+
+\input{tabelas/t_e5_permanencia}
+\input{tabelas/t_e5_passagem}
+
+\begin{figure}[htbp]
+\centering
+\caption{Duração das corridas no nível 4 em Serra e distribuição geométrica implicada por $\hat p_{44}$}\label{fig:e5-corridas}
+\includegraphics[width=0.75\textwidth]{e5_corridas_nivel4_serra.png}
+\fonte{Elaborada pelo autor a partir de dados do InfoDengue.}
+\end{figure}
+
+\section{E6 --- Cadeia absorvente}
+
+Tornando o nível 4 absorvente, $Q$ é o bloco dos níveis 1--3 e $N=(I-Q)^{-1}$ dá o tempo médio até o primeiro vermelho, $t=N\mathbf{1}$, que coincide com a coluna 4 da matriz $M$ da E5 (Serra: 60,8; 49,2 e 28,8 semanas partindo de 1, 2 e 3). Os desvios-padrão são da mesma ordem das médias (Tabela~\ref{tab:e6}), comportamento típico de tempos de espera com cauda longa: a média sozinha descreve mal o risco.
+
+Na segunda versão, com 1 e 4 absorventes, $B_{2\to4}$ é a probabilidade de, saindo do amarelo, chegar ao vermelho antes de voltar ao verde: 0,361 em Serra e 0,298 em Vitória. Os episódios observados (sequências que começam em 2 e terminam em 1 ou 4) dão 4 de 12 em Serra (0,333, IC de Wilson $[0{,}138;\ 0{,}609]$); em todos os casos o valor do modelo está dentro do intervalo, mas os intervalos municipais são largos. No ES agregado, com 783 episódios, o intervalo é estreito ($[0{,}236;\ 0{,}298]$) e o modelo (0,293) fica perto do limite superior.
+
+A série de Neumann $\sum_{k=0}^{K}Q^k$ converge para $N$, como garante a Proposição~\ref{prop:neumann}, mas lentamente quando o bloco inclui o nível 1: em Serra, o erro máximo ainda é $0{,}92$ com $K=200$ e cai abaixo de $10^{-12}$ só com $K=2000$, porque o raio espectral de $Q$ é próximo de 1 ($\hat p_{11}=0{,}945$). Com apenas os níveis 2 e 3 transientes, 500 termos bastam para a precisão de máquina (\texttt{e6\_neumann.csv}).
+
+\input{tabelas/t_e6}
+
+\section{E7 --- Previsão fora da amostra}
+
+A matriz foi estimada em 2015--2022 e testada em 2023--2025, prevendo a distribuição do nível $h$ semanas à frente por $e_{X_t}\hat P^h$. A cadeia foi comparada com a persistência (o nível atual se repete) e com a climatologia (frequências do treino). Em Serra e Vitória, e em todos os horizontes, a cadeia teve as menores pontuações de Brier e logarítmica (Tabela~\ref{tab:e7}). Em $h=1$ a persistência é quase tão boa na pontuação de Brier (0,179 contra 0,167 em Serra), mas é muito pior na logarítmica, porque atribui probabilidade zero a qualquer mudança de nível. Em $h=8$ a persistência já é pior que a climatologia, enquanto a cadeia ainda supera ambas. A Figura~\ref{fig:e7-prev} mostra, para 2024, a probabilidade prevista de nível 4 com $h=4$ contra o nível observado.
+
+\input{tabelas/t_e7}
+
+\begin{figure}[htbp]
+\centering
+\caption{Probabilidade de nível 4 prevista quatro semanas antes e nível observado em 2024}\label{fig:e7-prev}
+\includegraphics[width=\textwidth]{e7_previsao_2024.png}
+\fonte{Elaborada pelo autor a partir de dados do InfoDengue.}
+\end{figure}
+
+\section{E8 --- Sazonalidade, segunda ordem e municípios}
+
+\paragraph{Sazonalidade.} No ES agregado, separando as transições pela semana de partida (SE 1--26, 22\,308 transições; SE 27--53, 22\,386), o teste de razão de verossimilhança dá $G^2=180{,}11$ com 11 graus de liberdade, muito acima do quantil 0,95 da $\chi^2_{11}$ (19,68); as duas implementações coincidem (Tabela~\ref{tab:e8a}). A hipótese de homogeneidade é rejeitada: a matriz de transição muda ao longo do ano. A distribuição estacionária da matriz anual $A=\hat P_A^{26}\hat P_B^{26}$ dá $\pi_4=0{,}045$, contra $0{,}118$ da matriz agregada; a distância na norma~1 é 0,16. Ou seja, a matriz homogênea não descreve bem o ciclo anual.
+
+\paragraph{Segunda ordem.} Em Serra, o modelo de 16 estados $(X_{t-1},X_t)$ tem log-verossimilhança $-193{,}84$, contra $-213{,}10$ do de primeira ordem. Contando só os parâmetros efetivamente estimados (14 e 11), o BIC prefere a segunda ordem (476,6 contra 496,0) (Tabela~\ref{tab:e8b}). O par $(4,3)$ nunca ocorre; a linha correspondente da matriz $16\times16$ usa a linha 3 de $\hat P$ de primeira ordem. A marginal da estacionária de segunda ordem difere da $\pi$ de primeira ordem em apenas 0,0027 na norma~1: a memória extra muda a dinâmica de curto prazo, não a proporção de longo prazo.
+
+\paragraph{Municípios.} Dos 78 municípios, 26 atendem aos critérios de elegibilidade. A Tabela~\ref{tab:e8c} lista os dez de maior $\pi_4$; Linhares lidera ($\pi_4=0{,}410$, $m_{14}=28{,}8$ semanas), e Serra é a décima. A Figura~\ref{fig:e8c} relaciona $\pi_4$ com a população do Censo 2022: não há relação monotônica clara; municípios médios do norte do estado aparecem acima das grandes cidades da Região Metropolitana.
+
+\input{tabelas/t_e8a}
+\input{tabelas/t_e8b}
+\input{tabelas/t_e8c}
+
+\begin{figure}[htbp]
+\centering
+\caption{$\pi_4$ dos municípios elegíveis contra a população (Censo 2022, escala logarítmica)}\label{fig:e8c}
+\includegraphics[width=0.8\textwidth]{e8c_pi4_populacao.png}
+\fonte{Elaborada pelo autor a partir de dados do InfoDengue e do Censo 2022 (IBGE).}
+\end{figure}
+% [/IA]

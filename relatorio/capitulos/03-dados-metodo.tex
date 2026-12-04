@@ -1,0 +1,25 @@
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – rascunho do capítulo 3; revisar e declarar no Apêndice A
+\chapter{Dados e método}\label{cap:dados}
+
+\section{Canais de aquisição e congelamento}
+
+Os dados analisados vêm da API pública do InfoDengue \cite{infodengue-api}, consulta \texttt{alertcity}, doença \texttt{dengue}, semanas epidemiológicas 1 a 53 de 2015 a 2025, formato CSV, para os 78 municípios do Espírito Santo. A lista de códigos IBGE foi obtida da API de localidades do IBGE e a população residente do Censo 2022, da tabela 4709 do SIDRA/IBGE.
+
+Como o InfoDengue revisa semanas antigas, os dados foram baixados uma única vez pelo script \texttt{src/download.py} (3 de dezembro de 2026, das 10h51 às 10h54) e pelo \texttt{src/download\_censo.py} (4 de dezembro de 2026). Os arquivos brutos foram gravados sem edição em \texttt{data/raw/}, e o arquivo \texttt{data/MANIFEST.txt} registra data e hora, URL, número de linhas e hash SHA-256 de cada um. O \texttt{run\_all.py} confere esses hashes antes de qualquer cálculo e não acessa a internet. Para que o Git não altere os bytes (conversão de fim de linha), os dados estão marcados como binários em \texttt{.gitattributes}.
+
+% PENDENTE (autor): conferência pelos Canais 2 e 3.
+% Canal 2: preencher a coluna nivel_site de results/tabelas/e1_conferencia_canal2.csv (10 semanas sorteadas com semente 2026 para Serra e 10 para Vitória) e resumir aqui as divergências.
+% Canal 3: comparar o total anual de casos de Serra na API com o boletim de fechamento da Sesa de um ano escolhido e discutir as definições.
+
+\section{Tratamento}
+
+Cada semana é identificada pela semana epidemiológica (SE, formato AAAASS) e pela data de início (\texttt{data\_iniSE}). Duas semanas são consideradas consecutivas quando as datas de início diferem exatamente sete dias; esse critério trata corretamente os anos com SE~53. Uma transição válida é um par $(X_t,X_{t+1})$ de semanas consecutivas, ambas com nível de 1 a 4; nenhuma transição atravessa uma semana ausente. Registros duplicados de uma mesma SE seriam resolvidos mantendo o de \texttt{versao\_modelo} mais recente.
+
+\section{Municípios}
+
+Serra (3205002) é o município comum. O segundo município é Vitória (3205309), capital do estado, vizinha de Serra na Região Metropolitana da Grande Vitória e cidade do autor. Vitória atende aos critérios de elegibilidade (pelo menos 5 semanas em cada nível e 400 transições válidas), com 573 transições e 294, 139, 48 e 93 semanas nos níveis 1 a 4 (Tabela~\ref{tab:e1}). O agregado estadual soma as matrizes de contagem dos 78 municípios.
+
+\section{Ferramentas e ambiente}
+
+O código foi escrito em Python 3.14.5, com \texttt{numpy} 2.5.4, \texttt{pandas} 3.1.2, \texttt{scipy} 1.18.1, \texttt{matplotlib} 3.11.2, \texttt{requests} 2.34.2 e \texttt{pytest} 9.2.0, versões fixadas em \texttt{requirements.txt}. O repositório tem um módulo por etapa (\texttt{src/etapa1.py} a \texttt{src/etapa8.py}), o núcleo \texttt{src/markov.py} e os testes \texttt{tests/test\_markov.py}, que reproduzem os valores da Tabela~1 do enunciado com erro menor que $10^{-6}$. O comando \texttt{python run\_all.py} regenera todas as tabelas e figuras em cerca de 25 segundos; as tabelas deste relatório são geradas pelo próprio código (\texttt{src/tabelas\_latex.py}). Qualquer aleatoriedade usa \texttt{numpy.random.default\_rng(2026)}. O Apêndice~\ref{ap:comandos} relaciona cada figura e tabela ao arquivo que a gera.
+% [/IA]

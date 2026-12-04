@@ -1,0 +1,33 @@
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – Apêndice B (comandos e rastreabilidade)
+\chapter{Reprodução e rastreabilidade}\label{ap:comandos}
+
+\paragraph{Comandos.} Na raiz do repositório:
+\begin{verbatim}
+pip install -r requirements.txt
+pytest
+python run_all.py
+\end{verbatim}
+O \texttt{run\_all.py} confere os hashes de \texttt{data/MANIFEST.txt}, executa as Etapas 1 a 8 sem acesso à internet (cerca de 25 segundos) e regenera \texttt{results/tabelas}, \texttt{results/figuras} e \texttt{results/latex}.
+
+\begin{table}[htbp]
+\centering
+\caption{Tabelas e figuras do relatório e arquivos que as geram}\label{tab:rastreio}
+\small
+\begin{tabular}{lll}
+\toprule
+Resultado & Arquivo de \texttt{results/} & Script \\
+\midrule
+Tabela~\ref{tab:e1}, Figuras~\ref{fig:e1-serra} e~\ref{fig:e1-mapa} & \texttt{e1\_auditoria.csv}, \texttt{e1\_*.png} & \texttt{src/etapa1.py} \\
+Tabelas~\ref{tab:e2-serra}--\ref{tab:e2-es} & \texttt{e2\_P\_*.csv}, \texttt{e2\_erro\_padrao\_*.csv} & \texttt{src/etapa2.py} \\
+Tabela~\ref{tab:e3} & \texttt{e3\_estacionaria.csv} & \texttt{src/etapa3.py} \\
+Tabela~\ref{tab:e4}, Figura~\ref{fig:e4-conv} & \texttt{e4\_espectro.csv}, \texttt{e4\_convergencia.png} & \texttt{src/etapa4.py} \\
+Tabelas~\ref{tab:e5-perm} e~\ref{tab:e5-pass}, Figura~\ref{fig:e5-corridas} & \texttt{e5\_*.csv}, \texttt{e5\_corridas\_nivel4\_*.png} & \texttt{src/etapa5.py} \\
+Tabela~\ref{tab:e6} & \texttt{e6\_absorvente.csv}, \texttt{e6\_neumann.csv} & \texttt{src/etapa6.py} \\
+Tabela~\ref{tab:e7}, Figura~\ref{fig:e7-prev} & \texttt{e7\_pontuacoes.csv}, \texttt{e7\_previsao\_2024.png} & \texttt{src/etapa7.py} \\
+Tabelas~\ref{tab:e8a}--\ref{tab:e8c}, Figura~\ref{fig:e8c} & \texttt{e8*\_*.csv}, \texttt{e8c\_pi4\_populacao.png} & \texttt{src/etapa8.py} \\
+Código \LaTeX{} das tabelas & \texttt{results/latex/*.tex} & \texttt{src/tabelas\_latex.py} \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelo autor.}
+\end{table}
+% [/IA]

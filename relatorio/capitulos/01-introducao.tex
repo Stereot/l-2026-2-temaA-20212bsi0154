@@ -1,0 +1,11 @@
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – rascunho da introdução; revisar e declarar no Apêndice A
+\chapter{Introdução}\label{cap:introducao}
+
+O InfoDengue \cite{infodengue-api} classifica cada município brasileiro, a cada semana epidemiológica, em um de quatro níveis de alerta para dengue: verde (1), amarelo (2), laranja (3) e vermelho (4). A sequência semanal desses níveis é uma série em um conjunto finito de estados, e a pergunta natural é quanto da sua dinâmica pode ser descrito por uma cadeia de Markov: uma matriz $4\times4$ cujas entradas dão a probabilidade de passar de um nível a outro em uma semana.
+
+Este trabalho constrói essas matrizes para Serra, para Vitória e para o Espírito Santo agregado, com dados de 2015 a 2025, e usa ferramentas de Álgebra Linear para extrair delas grandezas com interpretação epidemiológica: a distribuição de longo prazo (autovetor à esquerda do autovalor 1), a velocidade com que a cadeia esquece o estado inicial (segundo autovalor), os tempos médios até o primeiro alerta vermelho (sistemas lineares e matriz fundamental) e a probabilidade de, saindo do amarelo, chegar ao vermelho antes de voltar ao verde (cadeia absorvente). Cada grandeza central é calculada por dois caminhos independentes, e os resultados são confrontados com o que foi de fato observado e com previsões fora da amostra.
+
+\paragraph{Objetivos.} (i) Obter, auditar e congelar os dados; (ii) estimar $\hat P$ e sua incerteza; (iii) calcular e interpretar $\pi$, o espectro, os tempos de permanência e de primeira passagem e as probabilidades de absorção; (iv) avaliar a capacidade de previsão do modelo; (v) testar as hipóteses de homogeneidade no tempo e de memória de primeira ordem; (vi) discutir o que o modelo permite e não permite afirmar.
+
+\paragraph{Organização.} O Capítulo~\ref{cap:fundamentacao} reúne as definições, as demonstrações e os métodos numéricos; o Capítulo~\ref{cap:dados} descreve a obtenção e o tratamento dos dados; o Capítulo~\ref{cap:resultados} apresenta os resultados das etapas E1 a E8; o Capítulo~\ref{cap:discussao} discute as limitações; o Capítulo~\ref{cap:conclusao} conclui. O Apêndice~\ref{ap:ia} declara o uso de inteligência artificial e o Apêndice~\ref{ap:comandos} relaciona cada resultado ao código que o gera.
+% [/IA]

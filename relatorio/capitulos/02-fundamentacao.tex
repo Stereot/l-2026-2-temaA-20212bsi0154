@@ -1,0 +1,78 @@
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – rascunho do capítulo 2 (redação e demonstrações); revisar e declarar no Apêndice A
+\chapter{Fundamentação teórica}\label{cap:fundamentacao}
+
+Este capítulo reúne as definições, as cinco proposições exigidas, com demonstração, e a descrição dos métodos numéricos empregados, inclusive os das bibliotecas.
+
+\section{Cadeias de Markov finitas}
+
+Seja $X_t \in S=\{1,2,3,4\}$ o nível de alerta na semana $t$. A hipótese de Markov homogênea de primeira ordem afirma que
+\begin{equation}\label{eq:markov}
+\Pr(X_{t+1}=j \mid X_t=i, X_{t-1},\dots,X_0)=\Pr(X_{t+1}=j\mid X_t=i)=p_{ij},
+\end{equation}
+com $P=(p_{ij})$ independente de $t$. Uma \emph{matriz estocástica} (por linhas) é uma matriz quadrada com $p_{ij}\ge 0$ e $P\mathbf{1}=\mathbf{1}$, em que $\mathbf{1}$ é o vetor-coluna de uns. Uma distribuição de probabilidades sobre $S$ é um vetor-linha $\pi^{(t)}$ com entradas não negativas e soma 1. Pela lei da probabilidade total, $\pi^{(t+1)}_j=\sum_i \pi^{(t)}_i p_{ij}$, isto é,
+\begin{equation}\label{eq:evolucao}
+\pi^{(t+1)}=\pi^{(t)}P, \qquad \pi^{(t)}=\pi^{(0)}P^t .
+\end{equation}
+A ordem dos fatores decorre da convenção: a distribuição é um vetor-linha e cada linha de $P$ é a distribuição do próximo estado condicionada ao estado atual; o produto $\pi^{(t)}P$ combina essas linhas com pesos $\pi^{(t)}_i$.
+
+\paragraph{Estimação.} Se $n_{ij}$ é o número de transições observadas de $i$ para $j$ e $n_i=\sum_j n_{ij}$, a log-verossimilhança é $\ell(P)=\sum_{i,j}n_{ij}\ln p_{ij}$. Maximizando cada linha sob a restrição $\sum_j p_{ij}=1$ (multiplicadores de Lagrange), obtém-se $\hat p_{ij}=n_{ij}/n_i$, com erro-padrão aproximado $\sqrt{\hat p_{ij}(1-\hat p_{ij})/n_i}$ \cite{anderson1957}. A suavização de Laplace usa $\hat p^{(\alpha)}_{ij}=(n_{ij}+\alpha)/(n_i+4\alpha)$.
+
+\paragraph{Distribuição estacionária.} É o vetor-linha $\pi\ge 0$ com $\pi P=\pi$ e $\pi\mathbf{1}=1$. Transpondo, $(P^\top-I)\pi^\top=0$: um sistema homogêneo singular (as colunas de $P^\top-I$ somam zero), que se torna determinado ao substituir uma de suas equações pela normalização $\sum_i\pi_i=1$.
+
+\paragraph{Perron--Frobenius.} Uma matriz não negativa $P$ é \emph{primitiva} se existe $k$ com $P^k>0$ entrada a entrada; nesse caso, para $n$ estados, vale $k\le (n-1)^2+1$ (limite de Wielandt). Se $P$ é estocástica e primitiva, então $\lambda_1=1$ é autovalor simples, os demais satisfazem $|\lambda|<1$, $\pi$ é única e positiva e $\pi^{(0)}P^t\to\pi$ para qualquer $\pi^{(0)}$; se $P$ é diagonalizável, $\|\pi^{(0)}P^t-\pi\|=O(|\lambda_2|^t)$, em que $|\lambda_2|$ é o segundo maior módulo do espectro \cite{levin2017}. A \emph{meia-vida} $n_{1/2}=\ln(1/2)/\ln|\lambda_2|$ é o número de semanas para que esse termo dominante caia à metade.
+
+\section{Proposições}
+
+\begin{proposicao}\label{prop:produto}
+Se $P$ e $Q$ são estocásticas de mesma ordem, $PQ$ é estocástica; portanto $P^n$ é estocástica para todo $n\ge 1$.
+\end{proposicao}
+\begin{proof}
+As entradas $(PQ)_{ij}=\sum_k p_{ik}q_{kj}$ são somas de produtos de números não negativos, logo $PQ\ge 0$. Pela associatividade, $(PQ)\mathbf{1}=P(Q\mathbf{1})=P\mathbf{1}=\mathbf{1}$. Para as potências, $P^1=P$ é estocástica e, se $P^{n}$ é estocástica, $P^{n+1}=P^nP$ é produto de estocásticas; por indução, vale para todo $n$.
+\end{proof}
+
+\begin{proposicao}\label{prop:espectro}
+Toda matriz estocástica $P$ tem 1 como autovalor, e todo autovalor $\lambda$ de $P$ satisfaz $|\lambda|\le 1$.
+\end{proposicao}
+\begin{proof}
+De $P\mathbf{1}=\mathbf{1}$, o vetor $\mathbf{1}\ne 0$ é autovetor (à direita) associado a $\lambda=1$. A norma induzida $\|P\|_\infty=\max_i\sum_j|p_{ij}|$ vale 1, pois cada linha tem entradas não negativas de soma 1. Se $Pv=\lambda v$ com $v\ne 0$ (possivelmente complexo), então $|\lambda|\,\|v\|_\infty=\|Pv\|_\infty\le\|P\|_\infty\|v\|_\infty=\|v\|_\infty$, e dividindo por $\|v\|_\infty>0$ obtém-se $|\lambda|\le 1$.
+\end{proof}
+
+\begin{proposicao}\label{prop:decomposicao}
+Se $\pi P=\pi$, $\pi\mathbf{1}=1$ e $P=V\Lambda V^{-1}$ com $\lambda_1=1$ simples, então, para qualquer distribuição $\pi^{(0)}$,
+\[\pi^{(0)}P^t-\pi=\sum_{k\ge 2}c_k\lambda_k^t\,w_k^\top,\]
+em que $w_k^\top$ é a $k$-ésima linha de $V^{-1}$ (autovetor à esquerda de $\lambda_k$) e $c_k=\pi^{(0)}v_k$, com $v_k$ a $k$-ésima coluna de $V$.
+\end{proposicao}
+\begin{proof}
+De $V^{-1}P=\Lambda V^{-1}$, cada linha satisfaz $w_k^\top P=\lambda_k w_k^\top$. Como $V V^{-1}=I$, $\pi^{(0)}=\pi^{(0)}VV^{-1}=\sum_k(\pi^{(0)}v_k)\,w_k^\top=\sum_k c_kw_k^\top$. Logo $\pi^{(0)}P^t=\sum_k c_k\lambda_k^tw_k^\top$. Para $k\ge 2$, $\lambda_k\ne 1$ e $w_k^\top\mathbf{1}=w_k^\top P\mathbf{1}=\lambda_kw_k^\top\mathbf{1}$, donde $(1-\lambda_k)w_k^\top\mathbf{1}=0$ e $w_k^\top\mathbf{1}=0$. Como $\lambda_1$ é simples, $w_1^\top$ é múltiplo de $\pi$. Multiplicando a expansão de $\pi^{(0)}P^t$ por $\mathbf{1}$ e usando que $P^t$ é estocástica (Proposição~\ref{prop:produto}), $1=c_1w_1^\top\mathbf{1}$; portanto $c_1w_1^\top$ é o múltiplo de $\pi$ com soma 1, isto é, $c_1w_1^\top=\pi$. Subtraindo, segue a fórmula.
+\end{proof}
+
+\begin{proposicao}\label{prop:neumann}
+Se $\|Q^m\|_\infty<1$ para algum $m\ge 1$, então $I-Q$ é invertível e $(I-Q)^{-1}=\sum_{k\ge 0}Q^k$.
+\end{proposicao}
+\begin{proof}
+Sejam $c=\|Q^m\|_\infty<1$ e $M=\max_{0\le r<m}\|Q^r\|_\infty$. Escrevendo $k=qm+r$ com $0\le r<m$, a submultiplicatividade da norma dá $\|Q^k\|_\infty\le\|Q^m\|_\infty^q\|Q^r\|_\infty\le Mc^q$. Cada valor de $q$ aparece para $m$ valores de $k$, logo $\sum_k\|Q^k\|_\infty\le mM\sum_q c^q<\infty$: a série converge absolutamente para uma matriz $S$, e $Q^k\to 0$. Para as somas parciais $S_K=\sum_{k=0}^KQ^k$ vale a soma telescópica $(I-Q)S_K=I-Q^{K+1}$. Fazendo $K\to\infty$, $(I-Q)S=I$. Como as matrizes são quadradas, $S=(I-Q)^{-1}$.
+\end{proof}
+
+Na cadeia absorvente, $Q$ é o bloco dos estados transientes; $N=(I-Q)^{-1}$ tem entrada $N_{ik}=\sum_k(Q^k)_{ik}$, a soma das probabilidades de estar em $k$ em cada passo, isto é, o número esperado de visitas a $k$ partindo de $i$ antes da absorção \cite{kemeny1960,grinstead1997}. Daí $t=N\mathbf{1}$ (tempo médio até a absorção), $\mathrm{Var}=(2N-I)t-t\circ t$ e $B=NR$ (probabilidades de absorção).
+
+\begin{proposicao}\label{prop:passagem}
+Em uma cadeia finita irredutível, os tempos médios de primeira passagem satisfazem
+\begin{equation}\label{eq:passagem}
+m_{ij}=1+\sum_{k\ne j}p_{ik}m_{kj},
+\end{equation}
+e, em particular, $m_{jj}=1/\pi_j$ (fórmula de Kac).
+\end{proposicao}
+\begin{proof}
+Seja $T_j=\min\{t\ge 1: X_t=j\}$ e $m_{ij}=\mathbb{E}[T_j\mid X_0=i]$, finito numa cadeia finita irredutível. Condicionando no primeiro passo: com probabilidade $p_{ij}$ a cadeia vai a $j$ e $T_j=1$; com probabilidade $p_{ik}$, $k\ne j$, ela vai a $k$ e, pela propriedade de Markov, o tempo restante tem a mesma distribuição de $T_j$ partindo de $k$, de média $m_{kj}$. Logo $m_{ij}=p_{ij}\cdot 1+\sum_{k\ne j}p_{ik}(1+m_{kj})=1+\sum_{k\ne j}p_{ik}m_{kj}$, pois $\sum_kp_{ik}=1$. Para Kac, multiplica-se \eqref{eq:passagem} com $i$ variando por $\pi_i$ e soma-se: $\sum_i\pi_im_{ij}=1+\sum_{k\ne j}(\sum_i\pi_ip_{ik})m_{kj}=1+\sum_{k\ne j}\pi_km_{kj}$. Cancelando os termos $k\ne j$ dos dois lados, resta $\pi_jm_{jj}=1$.
+\end{proof}
+
+\section{Métodos numéricos}\label{sec:metodos}
+
+\paragraph{Sistemas lineares.} \texttt{numpy.linalg.solve} chama a rotina \texttt{gesv} do LAPACK, que fatora $A=PLU$ por eliminação gaussiana com pivotamento parcial e resolve dois sistemas triangulares \cite{lapack1999,numpy2020}. É usada para $\pi$ (sistema com a normalização), para cada coluna da matriz $M$ (sistemas $3\times 3$ com $I-P_{-j}$) e para $N$. \texttt{numpy.linalg.inv} usa a mesma fatoração (\texttt{getrf}/\texttt{getri}).
+
+\paragraph{Autovalores.} \texttt{numpy.linalg.eig} chama \texttt{geev}: reduz a matriz à forma de Hessenberg por transformações de Householder e aplica o algoritmo QR com deslocamentos até a forma de Schur; os autovetores vêm da forma triangular. $\pi$ é obtido como autovetor de $\hat P^\top$ associado ao autovalor mais próximo de 1, normalizado para soma 1.
+
+\paragraph{Métodos escritos explicitamente.} O método das potências itera $\pi^{(k+1)}=\pi^{(k)}\hat P$ até $\|\pi^{(k+1)}-\pi^{(k)}\|_1<10^{-12}$; pela Proposição~\ref{prop:decomposicao}, o erro decai como $|\lambda_2|^k$, de modo que o número de iterações cresce com $|\lambda_2|$. As potências $\hat P^n$ são calculadas por quadrados sucessivos (expansão binária de $n$, $O(\log n)$ produtos) e comparadas com $V\Lambda^nV^{-1}$; a precisão desta última depende de $\kappa_1(V)=\|V\|_1\|V^{-1}\|_1$. A série de Neumann é somada termo a termo.
+
+\paragraph{Testes estatísticos.} A homogeneidade sazonal usa a razão de verossimilhança $G^2$ \cite{anderson1957}; a segunda implementação aplica \texttt{scipy.stats.chi2\_contingency} com \texttt{lambda\_="log-likelihood"} a cada linha (tabela grupo $\times$ destino) e soma estatísticas e graus de liberdade \cite{scipy2020}. Intervalos de 95\% para proporções usam o método de Wilson \cite{wilson1927}. As previsões são avaliadas pela pontuação de Brier multicategoria \cite{brier1950} e pela pontuação logarítmica.
+% [/IA]

@@ -1,0 +1,38 @@
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – estrutura do Apêndice A preenchida com o IA_REGISTRO.md; o autor completa as colunas de revisão e assina o termo
+\chapter{Declaração de uso de inteligência artificial}\label{ap:ia}
+
+Foi usada a ferramenta Claude Code (Anthropic), com os modelos Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}) e Claude Opus 5.5 (\texttt{claude-opus-5-5}). O registro completo, com os prompts em texto integral, está em \texttt{IA\_REGISTRO.md}, no repositório; o código produzido com IA está entre os marcadores \texttt{\# [IA]} e \texttt{\# [/IA]}, e os trechos do relatório, entre comentários \texttt{\% [IA]} e \texttt{\% [/IA]} no código-fonte \LaTeX.
+
+\begin{table}[htbp]
+\centering
+\caption{Usos de IA no trabalho}\label{tab:ia}
+\small
+\begin{tabular}{p{1.6cm}p{2.6cm}p{4.2cm}p{5.2cm}}
+\toprule
+Data & Etapa / seção & Finalidade e produto & Aceito, modificado, rejeitado e verificação \\
+\midrule
+30/11/2026 & Organização (Seção 11) & Resumo do enunciado; estrutura do repositório, \texttt{README.md}, \texttt{requirements.txt} & [autor] \\
+03/12/2026 & E2--E6, Tabela 1 & Código: \texttt{src/markov.py}, \texttt{tests/test\_markov.py} & [autor] Verificação: \texttt{pytest} reproduz a Tabela 1 com erro $<10^{-6}$ \\
+03/12/2026 & Dados, E1--E7 & Código e execução: download e congelamento, \texttt{src/dados.py}, \texttt{src/etapa1.py}--\texttt{etapa7.py}, \texttt{run\_all.py}; sugestão de Vitória & Vitória aceita pelo autor; [autor] \\
+04/12/2026 & E8, Censo 2022 & Código e execução: \texttt{src/download\_censo.py}, \texttt{src/etapa8.py}, funções de $G^2$, 2ª ordem e BIC & [autor] Verificação: $G^2$ igual em duas implementações \\
+04/12/2026 & Relatório & Geração das tabelas \LaTeX{} (\texttt{src/tabelas\_latex.py}); rascunho dos Capítulos 1 a 4 e 6 (texto e demonstrações), esqueleto do Capítulo 5, Apêndices A e B, \texttt{referencias.bib} & [autor] \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelo autor.}
+\end{table}
+
+\paragraph{Trechos do relatório redigidos com IA.} Introdução (Cap.~\ref{cap:introducao}); Fundamentação, inclusive as demonstrações das Proposições~\ref{prop:produto} a~\ref{prop:passagem} (Cap.~\ref{cap:fundamentacao}); Dados e método (Cap.~\ref{cap:dados}); Resultados (Cap.~\ref{cap:resultados}); Conclusão (Cap.~\ref{cap:conclusao}). No Capítulo~\ref{cap:discussao}, a IA forneceu apenas a lista de tópicos. % autor: indicar as páginas após a compilação final e o que foi reescrito
+
+\paragraph{Referências sugeridas pela IA.} \citeonline{wilson1927}, \citeonline{lapack1999}, \citeonline{numpy2020}, \citeonline{scipy2020}. % autor: confirmar que leu cada uma no original
+
+\section*{Termo de responsabilidade}
+
+Declaro que as informações acima são completas e verdadeiras, que revisei todo o conteúdo produzido com auxílio de IA e que sou capaz de explicar o código, as demonstrações e os resultados deste trabalho.
+
+\vspace{1.5cm}
+\begin{center}
+\rule{8cm}{0.4pt}\\
+Matheus Morôni Arçari Barcellos --- matrícula 20212bsi0154\\
+Serra, \rule{1cm}{0.4pt} de dezembro de 2026
+\end{center}
+% [/IA]
