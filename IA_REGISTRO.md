@@ -34,3 +34,14 @@
 - Arquivos produzidos pela IA: `src/download.py`, `src/dados.py`, `src/etapa1.py` a `src/etapa7.py`, `run_all.py`, `README.md`, conteúdo de `data/` (baixado pelo script) e de `results/` (gerado pelo `run_all.py`).
 - O que foi aceito, modificado ou rejeitado: escolha de Vitória aceita pelo autor; demais itens: (preencher após revisão do autor)
 - Como foi verificado: as asserções das verificações obrigatórias de cada etapa (somas de níveis e de transições, linhas estocásticas, três métodos de π concordando até 1e-10, traço/determinante, P^52 por dois caminhos, Kac, M por sistemas e por Z, B1 = 1, previsões somando 1) passam em `python run_all.py`; `pytest` com 14 testes passando. Ainda falta a conferência humana com o site do InfoDengue (Canal 2) e com o boletim da Sesa (Canal 3).
+
+## 4. 04/12/2026 — Etapa 8 e população do Censo 2022
+- Ferramenta/modelo: Claude Code (Claude Opus 5.5, `claude-opus-5-5`).
+- Etapa/seção: Etapa 8 (a, b, c), Seção 5 (dados do Censo), testes.
+- Finalidade: código e execução (download da população).
+- Prompt (texto integral): "avance o trabalho de Markov"
+- Resumo das respostas: `src/download_censo.py` baixou uma vez a população residente do Censo 2022 (IBGE/SIDRA, tabela 4709) e a acrescentou ao manifesto; funções novas em `src/markov.py` (G² de homogeneidade e segunda implementação com `scipy.stats.chi2_contingency`, contagem de 2ª ordem, matriz de 16 estados, log-verossimilhança e BIC); `src/etapa8.py`; 4 testes novos (18 no total).
+- Decisão a revisar pelo autor: linhas (i, j) nunca observadas na cadeia de 2ª ordem recebem a linha j da matriz de 1ª ordem, para a matriz de 16 estados continuar estocástica (em Serra só o par (4,3)). Graus de liberdade do G²: soma de (c_i − 1) com c_i = entradas positivas da linha i da agregada, como no enunciado; parâmetros livres do BIC: entradas positivas − 1 por linha observada.
+- Arquivos produzidos pela IA: `src/download_censo.py`, `data/raw/censo2022_populacao_es.json` (baixado), trechos novos de `src/markov.py` e `tests/test_markov.py`, `src/etapa8.py`, `run_all.py` e `README.md` atualizados.
+- O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
+- Como foi verificado: G² igual nas duas implementações (180,11; gl = 11); P16 estocástica e só com transições (i, j) → (j, k); resíduo de π16 < 1e-10; `pytest` com 18 testes passando; `run_all.py` completo em ~16 s.

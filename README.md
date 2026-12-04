@@ -26,9 +26,9 @@ python run_all.py
 ```
 
 `run_all.py` confere os hashes de `data/MANIFEST.txt` e regenera tudo a partir de `data/raw/`,
-sem internet. Tempo aproximado: cerca de 15 segundos (Etapas 1 a 7).
+sem internet. Tempo aproximado: cerca de 15 segundos (Etapas 1 a 8).
 
-Os dados foram baixados uma única vez por `python src/download.py` (não rodar de novo:
+Os dados foram baixados uma única vez por `python src/download.py` (InfoDengue e lista do IBGE, 03/12/2026) e `python src/download_censo.py` (população do Censo 2022, 04/12/2026) (não rodar de novo:
 o InfoDengue revisa semanas antigas, e um novo download mudaria os hashes).
 
 ## Andamento
@@ -40,7 +40,7 @@ o InfoDengue revisa semanas antigas, e um novo download mudaria os hashes).
 - [x] E5 Permanência e primeira passagem
 - [x] E6 Cadeia absorvente
 - [x] E7 Previsão fora da amostra
-- [ ] E8 Sazonalidade, 2ª ordem e municípios
+- [x] E8 Sazonalidade, 2ª ordem e municípios
 - [ ] Relatório (template ifes8)
 
 ## Figuras e tabelas → arquivo que gera
@@ -63,6 +63,10 @@ o InfoDengue revisa semanas antigas, e um novo download mudaria os hashes).
 | Série de Neumann | `results/tabelas/e6_neumann.csv` | `src/etapa6.py` |
 | Brier e log (cadeia × persistência × climatologia) | `results/tabelas/e7_pontuacoes.csv` | `src/etapa7.py` |
 | Previsão de nível 4 em 2024 (h = 4) | `results/figuras/e7_previsao_2024.png` | `src/etapa7.py` |
+| Sazonalidade: P̂_A, P̂_B, matriz anual, G² | `results/tabelas/e8a_*.csv` | `src/etapa8.py` |
+| 2ª ordem em Serra: P16, π16, BIC | `results/tabelas/e8b_*.csv` | `src/etapa8.py` |
+| π4, \|λ2\| e m14 por município; top 10 | `results/tabelas/e8c_municipios.csv`, `results/tabelas/e8c_top10_pi4.csv` | `src/etapa8.py` |
+| π4 contra população (Censo 2022) | `results/figuras/e8c_pi4_populacao.png` | `src/etapa8.py` |
 
 ## Uso de IA
 Todo uso está registrado em [IA_REGISTRO.md](IA_REGISTRO.md), e o código gerado com IA está
