@@ -99,3 +99,44 @@ def test_estimacao_linhas_somam_1_e_laplace():
     for alfa in (0.0, 0.5):
         assert mk.e_estocastica(mk.estimar_P(C, alfa))
 # [/IA]
+
+
+# [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – testes da Etapa 8 (G2, 2ª ordem, 16 estados)
+def test_g2_duas_implementacoes_concordam():
+    rng = np.random.default_rng(2026)
+    CA = rng.integers(0, 40, size=(4, 4))
+    CB = rng.integers(0, 40, size=(4, 4))
+    CA[0, 3] = CB[0, 3] = 0  # zero estrutural nas duas
+    g1, gl1 = mk.g2_homogeneidade([CA, CB])
+    g2, gl2 = mk.g2_scipy([CA, CB])
+    assert abs(g1 - g2) < 1e-9 and gl1 == gl2 == 11
+
+
+def test_g2_zero_quando_grupos_iguais():
+    C = np.array([[8, 2, 0, 0], [3, 5, 2, 0], [0, 2, 5, 3], [0, 0, 3, 7]])
+    g, _ = mk.g2_homogeneidade([C, C])
+    assert abs(g) < 1e-12
+
+
+def test_segunda_ordem_contagem_com_lacuna():
+    # semanas 1 2 3 [lacuna] 5 6 7 ; níveis 1 2 2 . 3 3 4
+    niveis = [1, 2, 2, 3, 3, 4]
+    consecutiva = [False, True, True, False, True, True]
+    T = mk.contar_segunda_ordem(niveis, consecutiva)
+    assert T.sum() == 2 and T[0, 1, 1] == 1 and T[2, 2, 3] == 1
+
+
+def test_matriz_16_estados_estrutura_e_estocastica():
+    rng = np.random.default_rng(2026)
+    T = rng.integers(0, 10, size=(4, 4, 4))
+    T[3, 2] = 0  # par nunca observado: usa a linha da 1ª ordem
+    P16, sem = mk.matriz_16_estados(T, P)
+    assert mk.e_estocastica(P16) and sem == [(4, 3)]
+    for i in range(4):
+        for j in range(4):
+            for a in range(4):
+                if a != j:
+                    assert (P16[4 * i + j, 4 * a:4 * a + 4] == 0).all()
+    pi16 = mk.estacionaria_sistema(P16)
+    assert np.abs(pi16 @ P16 - pi16).sum() < 1e-10
+# [/IA]

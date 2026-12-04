@@ -177,6 +177,100 @@ def neumann(Q, K):
     return S
 
 
+# [/IA]
+# [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – Etapa 8: razão de verossimilhança, cadeia de 2ª ordem em 16 estados e BIC
+def g2_homogeneidade(Cs):
+    """Estatística G2 = 2 sum_s sum_ij n^s_ij ln(p^s_ij / p_ij) para k matrizes de contagem
+    (uma por grupo), com p_ij da matriz agregada; gl = sum_i (c_i - 1) * (k - 1), em que c_i é o
+    número de entradas positivas da linha i da agregada. Termos com n^s_ij = 0 valem 0."""
+    Cs = [np.asarray(C, dtype=float) for C in Cs]
+    total = sum(Cs)
+    P = estimar_P(total)
+    G2 = 0.0
+    for C in Cs:
+        Ps = estimar_P(C)
+        m = C > 0
+        G2 += 2 * float((C[m] * np.log(Ps[m] / P[m])).sum())
+    c = (total > 0).sum(axis=1)
+    gl = int(((c - 1).clip(min=0)).sum() * (len(Cs) - 1))
+    return G2, gl
+
+
+def g2_scipy(Cs):
+    """Segunda implementação: por linha i, tabela de contingência grupo x destino (só colunas
+    com total positivo) e scipy.stats.chi2_contingency com lambda_='log-likelihood'; soma G e gl."""
+    from scipy.stats import chi2_contingency
+    Cs = [np.asarray(C, dtype=float) for C in Cs]
+    total = sum(Cs)
+    G2, gl = 0.0, 0
+    for i in range(total.shape[0]):
+        cols = total[i] > 0
+        tab = np.array([C[i, cols] for C in Cs])
+        tab = tab[tab.sum(axis=1) > 0]
+        if tab.shape[0] < 2 or tab.shape[1] < 2:
+            continue
+        stat, _, dof, _ = chi2_contingency(tab, correction=False, lambda_="log-likelihood")
+        G2 += float(stat)
+        gl += int(dof)
+    return G2, gl
+
+
+def contar_segunda_ordem(niveis, semanas_consecutivas, n=4):
+    """Contagens de 2ª ordem: T[i, j, k] = número de trios (X_{t-2}, X_{t-1}, X_t) = (i, j, k)
+    com as três semanas consecutivas e com nível."""
+    T = np.zeros((n, n, n), dtype=int)
+    for t in range(2, len(niveis)):
+        a, b, c = niveis[t - 2], niveis[t - 1], niveis[t]
+        if None in (a, b, c) or not (semanas_consecutivas[t] and semanas_consecutivas[t - 1]):
+            continue
+        T[a - 1, b - 1, c - 1] += 1
+    return T
+
+
+def matriz_16_estados(T, P1):
+    """Cadeia de 2ª ordem como cadeia de 1ª ordem nos estados (i, j), índice 4*i + j.
+    Só são possíveis transições (i, j) -> (j, k). Linhas (i, j) nunca observadas recebem a linha
+    j da matriz de 1ª ordem P1 (para a matriz continuar estocástica); devolve (P16, linhas_sem_dados)."""
+    n = T.shape[0]
+    P16 = np.zeros((n * n, n * n))
+    sem = []
+    for i in range(n):
+        for j in range(n):
+            tot = T[i, j].sum()
+            linha = T[i, j] / tot if tot > 0 else P1[j]
+            if tot == 0:
+                sem.append((i + 1, j + 1))
+            for k in range(n):
+                P16[n * i + j, n * j + k] = linha[k]
+    return P16, sem
+
+
+def loglik_ordem1_ordem2(T):
+    """Log-verossimilhanças e números de parâmetros livres das ordens 1 e 2 na mesma amostra
+    (as transições X_{t-1} -> X_t que têm X_{t-2} observado). Devolve dict."""
+    T = np.asarray(T, dtype=float)
+    n_amostra = T.sum()
+    C1 = T.sum(axis=0)                     # contagens (j, k) dessa amostra
+    P1 = estimar_P(C1)
+    m1 = C1 > 0
+    l1 = float((C1[m1] * np.log(P1[m1])).sum())
+    k1 = int(((m1.sum(axis=1)) - 1).clip(min=0).sum())
+    l2, k2 = 0.0, 0
+    for i in range(T.shape[0]):
+        for j in range(T.shape[1]):
+            row = T[i, j]
+            if row.sum() == 0:
+                continue
+            p = row / row.sum()
+            m = row > 0
+            l2 += float((row[m] * np.log(p[m])).sum())
+            k2 += int(m.sum() - 1)
+    bic = lambda l, k: -2 * l + k * np.log(n_amostra)  # noqa: E731
+    return {"n": int(n_amostra), "l1": l1, "k1": k1, "bic1": bic(l1, k1), "l2": l2, "k2": k2, "bic2": bic(l2, k2)}
+# [/IA]
+
+
+# [IA] Claude Code (claude-sonnet-5-5) – 2026-12-03 – matriz de referência da Tabela 1
 # -------------------------------------------------------- matriz de referência
 P_REF = np.array([
     [0.90, 0.08, 0.02, 0.00],
