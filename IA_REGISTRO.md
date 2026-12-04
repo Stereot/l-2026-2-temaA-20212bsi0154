@@ -45,3 +45,13 @@
 - Arquivos produzidos pela IA: `src/download_censo.py`, `data/raw/censo2022_populacao_es.json` (baixado), trechos novos de `src/markov.py` e `tests/test_markov.py`, `src/etapa8.py`, `run_all.py` e `README.md` atualizados.
 - O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
 - Como foi verificado: G² igual nas duas implementações (180,11; gl = 11); P16 estocástica e só com transições (i, j) → (j, k); resíduo de π16 < 1e-10; `pytest` com 18 testes passando; `run_all.py` completo em ~16 s.
+
+## 5. 04/12/2026 — relatório (rascunho em LaTeX)
+- Ferramenta/modelo: Claude Code (Claude Opus 5.5, `claude-opus-5-5`).
+- Etapa/seção: relatório (Seções 6, 9 e 10 do enunciado), Apêndices A e B.
+- Finalidade: redação de texto, demonstrações e código de apoio ao relatório.
+- Prompts (texto integral): "avance o trabalho de Markov"; depois, "Sim, comece" (em resposta à proposta de começar o relatório no template ifes8).
+- Resumo das respostas: `src/tabelas_latex.py` (tabelas LaTeX geradas dos CSV de `results/`); rascunho dos capítulos 1 (Introdução), 2 (Fundamentação, com as demonstrações das cinco proposições e a descrição dos métodos do numpy/scipy), 3 (Dados e método), 4 (Resultados E1–E8) e 6 (Conclusão); só a lista de tópicos do capítulo 5 (Discussão), cujo texto e fontes ficam com o autor; Apêndice A (tabela de usos e termo) e Apêndice B (comandos e rastreabilidade); `relatorio/referencias.bib` (referências [6]–[18] do enunciado e quatro sugeridas pela IA: Wilson 1927, LAPACK Users' Guide, NumPy 2020, SciPy 2020, que o autor precisa ler no original); `relatorio/main-rascunho.tex`; `src/pacote_overleaf.py`.
+- Arquivos produzidos pela IA: `relatorio/capitulos/*.tex`, `relatorio/referencias.bib`, `relatorio/main-rascunho.tex`, `relatorio/README.md`, `src/tabelas_latex.py`, `src/pacote_overleaf.py`.
+- O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
+- Como foi verificado: todo número citado no texto foi conferido contra os CSV de `results/tabelas`; verificação automática de rótulos, referências cruzadas e citações (nenhuma pendente). Ainda não compilado (sem LaTeX local): compilar no Overleaf. O autor deve refazer à mão as demonstrações para a arguição.
