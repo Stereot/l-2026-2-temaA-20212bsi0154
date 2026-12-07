@@ -64,4 +64,4 @@
 - Resumo das respostas: `relatorio/main.tex` adaptado do exemplo da classe ifes8; tabelas ajustadas à largura do texto; correções no rascunho (ver entrada 5) e de um índice trocado na fórmula de N (Cap. 2).
 - Arquivos produzidos pela IA: `relatorio/main.tex`; alterações em `relatorio/capitulos/`, `relatorio/referencias.bib`, `src/tabelas_latex.py` e `src/pacote_overleaf.py`. (`relatorio/ifes8.cls` é a classe original de J. O. Andrade, CC BY 4.0.)
 - O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
-- Como foi verificado: (preencher após a compilação no Overleaf)
+- Como foi verificado: compilado no Overleaf em 07/12 sem erros (27 páginas, 18 textuais); parte das páginas conferida visualmente pela IA. Falta a leitura do autor.

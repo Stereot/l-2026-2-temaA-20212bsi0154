@@ -41,7 +41,7 @@ o InfoDengue revisa semanas antigas, e um novo download mudaria os hashes).
 - [x] E6 Cadeia absorvente
 - [x] E7 Previsão fora da amostra
 - [x] E8 Sazonalidade, 2ª ordem e municípios
-- [ ] Relatório (template ifes8) — rascunho em `relatorio/` (ver `relatorio/README.md`); falta discussão, resumo e compilar
+- [ ] Relatório (template ifes8) — rascunho em `relatorio/` (ver `relatorio/README.md`); falta discussão e resumo
 
 ## Figuras e tabelas → arquivo que gera
 
