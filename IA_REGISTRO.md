@@ -79,3 +79,4 @@
 - Fonte SBT News (07/12): o autor leu e resumiu: "6 mil mortes em 2024, o numero mais alto que de 2023 que era 1179, mas no pais o indice e de diminuição gradativa". A IA conferiu na notícia, redigiu o trecho e acrescentou a ressalva sobre a sazonalidade.
 - Fonte Governo do ES (07/12): o autor leu e resumiu: "porque agora os dados ficam no painel de forma mais completa". A IA conferiu no comunicado e redigiu o trecho.
 - Opinião do autor (07/12): "guardar as versoes antigas ajuda numa possivel perda de dados no banco de dados, pane, etc, nao e bom depender so do web". A IA reescreveu em linguagem formal.
+- Fonte Pesquisa FAPESP (07/12): o autor leu e resumiu: "pessoas de 12 e 59 anos, ficam de fora gestantes, pessoas imunocomprometidas e idosos a partir e 60 anos". A IA conferiu na matéria, acrescentou os menores de 12 anos e as doses prontas e redigiu o trecho.
