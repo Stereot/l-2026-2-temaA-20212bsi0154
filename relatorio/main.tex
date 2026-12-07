@@ -1,0 +1,59 @@
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-07 – arquivo principal, adaptado do exemplo da classe ifes8 (J. O. Andrade)
+\documentclass[times,english,brazil,oneside]{ifes8}
+\usepackage[utf8]{inputenc}
+\usepackage[alf,abnt-full-initials=yes]{abntex2cite}
+\usepackage{microtype}
+\usepackage{amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\graphicspath{{figuras/}}
+\selectlanguage{brazil}
+\captionstyle{\raggedright}
+\normalcaption
+
+\newtheorem{proposicao}{Proposição}
+\addto\captionsbrazil{\renewcommand{\proofname}{Demonstração}}
+
+\titulo{Vigilância em estados: cadeias de Markov e a dinâmica dos alertas de dengue no Espírito Santo}
+\autor{Matheus Morôni Arçari Barcellos}
+\orientador[Professor:]{Fidelis Zanetti de Castro}
+\instituicao{Instituto Federal do Espírito Santo}
+\curso{Bacharelado em Sistemas de Informação}
+\local{Serra}
+\data{2026}
+\tipotrabalho{Trabalho prático}
+\preambulo{Trabalho prático (Tema A) apresentado à disciplina de Álgebra Linear do Instituto Federal do Espírito Santo, Campus Serra, no semestre 2026/2.}
+
+\begin{document}
+\imprimircapa
+\imprimirfolhaderosto*
+
+\begin{resumo}
+  [RESUMO A ESCREVER PELO AUTOR]
+
+  Palavras-chave: Cadeias de Markov. Autovalores. Dengue. Vigilância epidemiológica.
+\end{resumo}
+
+\imprimirsumario
+\cleardoublepage
+
+\textual
+\setlength{\afterchapskip}{0\baselineskip}
+\input{capitulos/01-introducao}
+\input{capitulos/02-fundamentacao}
+\input{capitulos/03-dados-metodo}
+\input{capitulos/04-resultados}
+\input{capitulos/05-discussao}
+\input{capitulos/06-conclusao}
+
+\postextual
+\bibliography{referencias}
+
+\apendices
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\partapendices*
+\input{capitulos/apendice-a-ia}
+\input{capitulos/apendice-b-comandos}
+\end{document}
+% [/IA]

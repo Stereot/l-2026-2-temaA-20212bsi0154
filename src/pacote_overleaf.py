@@ -1,6 +1,6 @@
 """Monta relatorio/overleaf.zip para enviar ao Overleaf.
 
-Inclui capitulos/, referencias.bib, main-rascunho.tex, as tabelas de results/latex (em tabelas/)
+Inclui capitulos/, referencias.bib, main.tex, a classe ifes8.cls, as tabelas de results/latex (em tabelas/)
 e as figuras de results/figuras (em figuras/). Rodar depois de `python run_all.py`.
 """
 # [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – empacotamento do relatório para o Overleaf
@@ -16,7 +16,7 @@ def main():
     with zipfile.ZipFile(saida, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted((REL / "capitulos").glob("*.tex")):
             z.write(f, f"capitulos/{f.name}")
-        for nome in ("referencias.bib", "main-rascunho.tex"):
+        for nome in ("referencias.bib", "main.tex", "ifes8.cls"):
             z.write(REL / nome, nome)
         for f in sorted((dd.RAIZ / "results" / "latex").glob("*.tex")):
             z.write(f, f"tabelas/{f.name}")

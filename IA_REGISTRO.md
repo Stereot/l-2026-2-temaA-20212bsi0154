@@ -54,4 +54,14 @@
 - Resumo das respostas: `src/tabelas_latex.py` (tabelas LaTeX geradas dos CSV de `results/`); rascunho dos capítulos 1 (Introdução), 2 (Fundamentação, com as demonstrações das cinco proposições e a descrição dos métodos do numpy/scipy), 3 (Dados e método), 4 (Resultados E1–E8) e 6 (Conclusão); só a lista de tópicos do capítulo 5 (Discussão), cujo texto e fontes ficam com o autor; Apêndice A (tabela de usos e termo) e Apêndice B (comandos e rastreabilidade); `relatorio/referencias.bib` (referências [6]–[18] do enunciado e quatro sugeridas pela IA: Wilson 1927, LAPACK Users' Guide, NumPy 2020, SciPy 2020, que o autor precisa ler no original); `relatorio/main-rascunho.tex`; `src/pacote_overleaf.py`.
 - Arquivos produzidos pela IA: `relatorio/capitulos/*.tex`, `relatorio/referencias.bib`, `relatorio/main-rascunho.tex`, `relatorio/README.md`, `src/tabelas_latex.py`, `src/pacote_overleaf.py`.
 - O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
-- Como foi verificado: todo número citado no texto foi conferido contra os CSV de `results/tabelas`; verificação automática de rótulos, referências cruzadas e citações (nenhuma pendente). Ainda não compilado (sem LaTeX local): compilar no Overleaf. O autor deve refazer à mão as demonstrações para a arguição.
+- Como foi verificado: os números do texto foram copiados dos CSV de `results/tabelas`; uma revisão em 07/12 achou e corrigiu três afirmações erradas no rascunho (valor de α e efeito da suavização de Laplace na E2, definição de episódio na E6, níveis com corridas censuradas na E5), portanto o autor deve conferir o texto inteiro; verificação automática de rótulos, referências cruzadas e citações (nenhuma pendente). Ainda não compilado (sem LaTeX local): compilar no Overleaf. O autor deve refazer à mão as demonstrações para a arguição.
+
+## 6. 07/12/2026 — montagem do relatório no template ifes8
+- Ferramenta/modelo: Claude Code (Claude Opus 5.5, `claude-opus-5-5`).
+- Etapa/seção: relatório (formatação).
+- Finalidade: montagem em LaTeX e correção do rascunho.
+- Prompts (texto integral): "Subir no Overleaf"; "Já loguei".
+- Resumo das respostas: `relatorio/main.tex` adaptado do exemplo da classe ifes8; tabelas ajustadas à largura do texto; correções no rascunho (ver entrada 5) e de um índice trocado na fórmula de N (Cap. 2).
+- Arquivos produzidos pela IA: `relatorio/main.tex`; alterações em `relatorio/capitulos/`, `relatorio/referencias.bib`, `src/tabelas_latex.py` e `src/pacote_overleaf.py`. (`relatorio/ifes8.cls` é a classe original de J. O. Andrade, CC BY 4.0.)
+- O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
+- Como foi verificado: (preencher após a compilação no Overleaf)

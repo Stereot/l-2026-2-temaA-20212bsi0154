@@ -53,7 +53,7 @@ Se $\|Q^m\|_\infty<1$ para algum $m\ge 1$, então $I-Q$ é invertível e $(I-Q)^
 Sejam $c=\|Q^m\|_\infty<1$ e $M=\max_{0\le r<m}\|Q^r\|_\infty$. Escrevendo $k=qm+r$ com $0\le r<m$, a submultiplicatividade da norma dá $\|Q^k\|_\infty\le\|Q^m\|_\infty^q\|Q^r\|_\infty\le Mc^q$. Cada valor de $q$ aparece para $m$ valores de $k$, logo $\sum_k\|Q^k\|_\infty\le mM\sum_q c^q<\infty$: a série converge absolutamente para uma matriz $S$, e $Q^k\to 0$. Para as somas parciais $S_K=\sum_{k=0}^KQ^k$ vale a soma telescópica $(I-Q)S_K=I-Q^{K+1}$. Fazendo $K\to\infty$, $(I-Q)S=I$. Como as matrizes são quadradas, $S=(I-Q)^{-1}$.
 \end{proof}
 
-Na cadeia absorvente, $Q$ é o bloco dos estados transientes; $N=(I-Q)^{-1}$ tem entrada $N_{ik}=\sum_k(Q^k)_{ik}$, a soma das probabilidades de estar em $k$ em cada passo, isto é, o número esperado de visitas a $k$ partindo de $i$ antes da absorção \cite{kemeny1960,grinstead1997}. Daí $t=N\mathbf{1}$ (tempo médio até a absorção), $\mathrm{Var}=(2N-I)t-t\circ t$ e $B=NR$ (probabilidades de absorção).
+Na cadeia absorvente, $Q$ é o bloco dos estados transientes; $N=(I-Q)^{-1}$ tem entrada $N_{ij}=\sum_{k\ge0}(Q^k)_{ij}$, a soma das probabilidades de estar em $j$ em cada passo $k$, isto é, o número esperado de visitas a $j$ partindo de $i$ antes da absorção \cite{kemeny1960,grinstead1997}. Daí $t=N\mathbf{1}$ (tempo médio até a absorção), $\mathrm{Var}=(2N-I)t-t\circ t$ e $B=NR$ (probabilidades de absorção).
 
 \begin{proposicao}\label{prop:passagem}
 Em uma cadeia finita irredutível, os tempos médios de primeira passagem satisfazem

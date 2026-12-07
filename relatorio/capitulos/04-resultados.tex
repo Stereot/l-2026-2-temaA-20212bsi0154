@@ -21,13 +21,13 @@ A coluna \texttt{versao\_modelo} tem 150 valores distintos por município, todos
 \begin{figure}[htbp]
 \centering
 \caption{Fração de semanas com nível maior ou igual a 3, por município e ano}\label{fig:e1-mapa}
-\includegraphics[width=\textwidth]{e1_mapa_calor.png}
+\includegraphics[height=0.8\textheight]{e1_mapa_calor.png}
 \fonte{Elaborada pelo autor a partir de dados do InfoDengue.}
 \end{figure}
 
 \section{E2 --- Estimação da matriz de transição}
 
-As Tabelas~\ref{tab:e2-serra}, \ref{tab:e2-vitoria} e~\ref{tab:e2-es} trazem $\hat P$ com os erros-padrão. Nas três, a diagonal domina: em Serra, $\hat p_{11}=0{,}945$ e $\hat p_{44}=0{,}918$, ou seja, uma semana verde ou vermelha tende a ser seguida por outra igual. O nível 3 é o menos estável ($\hat p_{33}=0{,}692$ em Serra) e também o menos observado ($n_3=39$), por isso tem os maiores erros-padrão. Em Serra a transição $4\to3$ nunca ocorreu ($n_{43}=0$), de modo que $\hat p_{43}=0$; a saída do vermelho se dá quase sempre direto para o verde (7 das 8 saídas). Com Laplace ($\alpha=1$), essa entrada passa a $1/102\approx0{,}0098$ e as demais mudam no máximo na terceira casa (\texttt{e2\_P\_laplace\_*.csv}).
+As Tabelas~\ref{tab:e2-serra}, \ref{tab:e2-vitoria} e~\ref{tab:e2-es} trazem $\hat P$ com os erros-padrão. Nas três, a diagonal domina: em Serra, $\hat p_{11}=0{,}945$ e $\hat p_{44}=0{,}918$, ou seja, uma semana verde ou vermelha tende a ser seguida por outra igual. O nível 3 é o menos estável ($\hat p_{33}=0{,}692$ em Serra) e também o menos observado ($n_3=39$), por isso tem os maiores erros-padrão. Em Serra a transição $4\to3$ nunca ocorreu ($n_{43}=0$), de modo que $\hat p_{43}=0$; a saída do vermelho se dá quase sempre direto para o verde (7 das 8 saídas). Com Laplace ($\alpha=0{,}5$), essa entrada passa a $0{,}5/100=0{,}005$, e a maior mudança em Serra é a de $\hat p_{33}$, de 0,692 para 0,671, justamente na linha com menos dados (\texttt{e2\_P\_laplace\_*.csv}).
 
 \input{tabelas/t_e2_P_serra}
 \input{tabelas/t_e2_P_vitoria}
@@ -50,13 +50,13 @@ $\hat P^{52}$ calculada por quadrados sucessivos e por diagonalização difere e
 \begin{figure}[htbp]
 \centering
 \caption{Distância $\|e_i\hat P^n-\pi\|_1$ em escala logarítmica e reta de inclinação $|\lambda_2|^n$}\label{fig:e4-conv}
-\includegraphics[width=0.85\textwidth]{e4_convergencia.png}
+\includegraphics[width=\textwidth]{e4_convergencia.png}
 \fonte{Elaborada pelo autor a partir de dados do InfoDengue.}
 \end{figure}
 
 \section{E5 --- Permanência e primeira passagem}
 
-A permanência média prevista no nível $i$ é $1/(1-\hat p_{ii})$. Em Serra, uma vez no vermelho, a cadeia fica em média 12,25 semanas, valor igual à média das 8 corridas observadas (Tabela~\ref{tab:e5-perm}). A igualdade das médias é quase uma identidade algébrica: $\hat p_{ii}$ é estimado com as mesmas corridas, e as médias só divergem quando há corridas censuradas no início ou no fim da série (nível 2 de Serra e Vitória; nível 1 do ES). O teste real do modelo é a forma da distribuição: a cadeia implica durações geométricas, e a Figura~\ref{fig:e5-corridas} compara o histograma das corridas no nível 4 com essa distribuição. Com 8 corridas, a comparação é apenas indicativa.
+A permanência média prevista no nível $i$ é $1/(1-\hat p_{ii})$. Em Serra, uma vez no vermelho, a cadeia fica em média 12,25 semanas, valor igual à média das 8 corridas observadas (Tabela~\ref{tab:e5-perm}). A igualdade das médias é quase uma identidade algébrica: $\hat p_{ii}$ é estimado com as mesmas corridas, e as médias só divergem quando há corridas censuradas no início ou no fim da série (nível 2 de Serra e de Vitória; níveis 1 e 2 do ES). O teste real do modelo é a forma da distribuição: a cadeia implica durações geométricas, e a Figura~\ref{fig:e5-corridas} compara o histograma das corridas no nível 4 com essa distribuição. Com 8 corridas, a comparação é apenas indicativa.
 
 Os tempos médios de primeira passagem foram calculados por dois caminhos (sistemas \eqref{eq:passagem} para cada destino e matriz fundamental $Z=(I-\hat P+\mathbf{1}\pi)^{-1}$), que diferem em menos de $2\times10^{-13}$; a fórmula de Kac $m_{jj}=1/\pi_j$ vale até $3\times10^{-14}$. Em Serra, partindo do verde, o primeiro vermelho chega em média em $m_{14}=60{,}8$ semanas (14 partidas observadas, média 64,4), e do vermelho ao verde são $m_{41}=14{,}2$ semanas (observado: 14,6) (Tabela~\ref{tab:e5-pass}). No ES agregado o modelo subestima $m_{14}$ (73,9 contra 85,96 observados), sinal de que agregar municípios heterogêneos numa só cadeia distorce os tempos.
 
@@ -74,7 +74,7 @@ Os tempos médios de primeira passagem foram calculados por dois caminhos (siste
 
 Tornando o nível 4 absorvente, $Q$ é o bloco dos níveis 1--3 e $N=(I-Q)^{-1}$ dá o tempo médio até o primeiro vermelho, $t=N\mathbf{1}$, que coincide com a coluna 4 da matriz $M$ da E5 (Serra: 60,8; 49,2 e 28,8 semanas partindo de 1, 2 e 3). Os desvios-padrão são da mesma ordem das médias (Tabela~\ref{tab:e6}), comportamento típico de tempos de espera com cauda longa: a média sozinha descreve mal o risco.
 
-Na segunda versão, com 1 e 4 absorventes, $B_{2\to4}$ é a probabilidade de, saindo do amarelo, chegar ao vermelho antes de voltar ao verde: 0,361 em Serra e 0,298 em Vitória. Os episódios observados (sequências que começam em 2 e terminam em 1 ou 4) dão 4 de 12 em Serra (0,333, IC de Wilson $[0{,}138;\ 0{,}609]$); em todos os casos o valor do modelo está dentro do intervalo, mas os intervalos municipais são largos. No ES agregado, com 783 episódios, o intervalo é estreito ($[0{,}236;\ 0{,}298]$) e o modelo (0,293) fica perto do limite superior.
+Na segunda versão, com 1 e 4 absorventes, $B_{2\to4}$ é a probabilidade de, saindo do amarelo, chegar ao vermelho antes de voltar ao verde: 0,361 em Serra e 0,298 em Vitória. Os episódios observados (sequências que começam na passagem de 1 para 2 e terminam na primeira visita a 1 ou 4) dão 4 de 12 em Serra (0,333, IC de Wilson $[0{,}138;\ 0{,}609]$); em todos os casos o valor do modelo está dentro do intervalo, mas os intervalos municipais são largos. No ES agregado, com 783 episódios, o intervalo é estreito ($[0{,}236;\ 0{,}298]$) e o modelo (0,293) fica perto do limite superior.
 
 A série de Neumann $\sum_{k=0}^{K}Q^k$ converge para $N$, como garante a Proposição~\ref{prop:neumann}, mas lentamente quando o bloco inclui o nível 1: em Serra, o erro máximo ainda é $0{,}92$ com $K=200$ e cai abaixo de $10^{-12}$ só com $K=2000$, porque o raio espectral de $Q$ é próximo de 1 ($\hat p_{11}=0{,}945$). Com apenas os níveis 2 e 3 transientes, 500 termos bastam para a precisão de máquina (\texttt{e6\_neumann.csv}).
 

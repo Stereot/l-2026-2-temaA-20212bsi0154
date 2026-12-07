@@ -33,6 +33,7 @@ def tabela(nome, legenda, rotulo, cab, linhas, alinh=None, nota=None):
 \centering
 \caption{{{legenda}}}
 \label{{{rotulo}}}
+\begin{{adjustbox}}{{max width=\textwidth}}
 \begin{{tabular}}{{{alinh}}}
 \toprule
 {" & ".join(cab)} \\
@@ -40,6 +41,7 @@ def tabela(nome, legenda, rotulo, cab, linhas, alinh=None, nota=None):
 {corpo}
 \bottomrule
 \end{{tabular}}
+\end{{adjustbox}}
 {FONTE if nota is None else nota}
 \end{{table}}
 """
