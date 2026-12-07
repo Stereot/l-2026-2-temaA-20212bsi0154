@@ -65,3 +65,13 @@
 - Arquivos produzidos pela IA: `relatorio/main.tex`; alterações em `relatorio/capitulos/`, `relatorio/referencias.bib`, `src/tabelas_latex.py` e `src/pacote_overleaf.py`. (`relatorio/ifes8.cls` é a classe original de J. O. Andrade, CC BY 4.0.)
 - O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
 - Como foi verificado: compilado no Overleaf em 07/12 sem erros (27 páginas, 18 textuais); parte das páginas conferida visualmente pela IA. Falta a leitura do autor.
+
+## 7. 07/12/2026 — rascunho da Discussão
+- Ferramenta/modelo: Claude Code (Claude Opus 5.5, `claude-opus-5-5`), com busca na web e um subagente de leitura de páginas.
+- Etapa/seção: Capítulo 5 (Seção 9 do enunciado).
+- Finalidade: redação e busca de fontes.
+- Prompt (texto integral): "Sim, começar" (em resposta a "Começamos a Discussão agora?").
+- Resumo das respostas: rascunho dos quatro pontos da Seção 9 com resultados próprios; lugares marcados `[FONTE]` e `[AUTOR]` para o que o autor precisa ler ou opinar. A IA não conseguiu abrir o artigo de Codeço et al. (2016); nada foi afirmado a partir dele. As fontes indicadas são as do próprio enunciado.
+- Arquivos produzidos pela IA: `relatorio/capitulos/05-discussao.tex`.
+- O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
+- Como foi verificado: números conferidos com `results/tabelas` (e1, e2, e6, e7, e8).
