@@ -75,3 +75,4 @@
 - Arquivos produzidos pela IA: `relatorio/capitulos/05-discussao.tex`.
 - O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
 - Como foi verificado: números conferidos com `results/tabelas` (e1, e2, e6, e7, e8).
+- Decisão do autor (07/12): perguntado se o gestor deveria agir no amarelo ou esperar o laranja, respondeu "Agir já no amarelo"; a justificativa no texto foi redigida pela IA e precisa da confirmação do autor.
