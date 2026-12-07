@@ -76,3 +76,4 @@
 - O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
 - Como foi verificado: números conferidos com `results/tabelas` (e1, e2, e6, e7, e8).
 - Decisão do autor (07/12): perguntado se o gestor deveria agir no amarelo ou esperar o laranja, respondeu "Agir já no amarelo"; a justificativa no texto foi redigida pela IA e precisa da confirmação do autor.
+- Fonte SBT News (07/12): o autor leu e resumiu: "6 mil mortes em 2024, o numero mais alto que de 2023 que era 1179, mas no pais o indice e de diminuição gradativa". A IA conferiu na notícia, redigiu o trecho e acrescentou a ressalva sobre a sazonalidade.
