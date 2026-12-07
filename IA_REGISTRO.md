@@ -80,3 +80,4 @@
 - Fonte Governo do ES (07/12): o autor leu e resumiu: "porque agora os dados ficam no painel de forma mais completa". A IA conferiu no comunicado e redigiu o trecho.
 - Opinião do autor (07/12): "guardar as versoes antigas ajuda numa possivel perda de dados no banco de dados, pane, etc, nao e bom depender so do web". A IA reescreveu em linguagem formal.
 - Fonte Pesquisa FAPESP (07/12): o autor leu e resumiu: "pessoas de 12 e 59 anos, ficam de fora gestantes, pessoas imunocomprometidas e idosos a partir e 60 anos". A IA conferiu na matéria, acrescentou os menores de 12 anos e as doses prontas e redigiu o trecho.
+- Fonte InfoDengue, página "Sobre nós" (07/12; sugerida pela IA porque o artigo de Codeço et al. não abriu): o autor leu e resumiu: "Incidencia crescente, ao menos 2 semanas com Rt > 1, mas dentro dos niveis históricos". A explicação para a ausência de transições 4→3 é inferência da IA, apresentada como plausível.
