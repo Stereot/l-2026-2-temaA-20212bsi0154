@@ -7,25 +7,25 @@ Foi usada a ferramenta Claude Code (Anthropic), com os modelos Claude Sonnet 5.5
 \centering
 \caption{Usos de IA no trabalho}\label{tab:ia}
 \small
-\begin{tabular}{p{1.6cm}p{2.6cm}p{4.2cm}p{5.2cm}}
+\begin{tabular}{p{1.9cm}p{2.3cm}>{aggedrightrraybackslash}p{5.4cm}p{4cm}}
 \toprule
-Data & Etapa / seção & Finalidade e produto & Aceito, modificado, rejeitado e verificação \\
+Data e modelo & Etapa / seção & Finalidade e produto & Aceito, modificado, rejeitado e verificação \\
 \midrule
-30/11/2026 & Organização (Seção 11) & Resumo do enunciado; estrutura do repositório, \texttt{README.md}, \texttt{requirements.txt} & [autor] \\
-03/12/2026 & E2--E6, Tabela 1 & Código: \texttt{src/markov.py}, \texttt{tests/test\_markov.py} & [autor] Verificação: \texttt{pytest} reproduz a Tabela 1 com erro $<10^{-6}$ \\
-03/12/2026 & Dados, E1--E7 & Código e execução: download e congelamento, \texttt{src/dados.py}, \texttt{src/etapa1.py}--\texttt{etapa7.py}, \texttt{run\_all.py}; sugestão de Vitória & Vitória aceita pelo autor; [autor] \\
-04/12/2026 & E8, Censo 2022 & Código e execução: \texttt{src/download\_censo.py}, \texttt{src/etapa8.py}, funções de $G^2$, 2ª ordem e BIC & [autor] Verificação: $G^2$ igual em duas implementações \\
-04/12/2026 & Relatório & Geração das tabelas \LaTeX{} (\texttt{src/tabelas\_latex.py}); rascunho dos Capítulos 1 a 4 e 6 (texto e demonstrações), esqueleto do Capítulo 5, Apêndices A e B, \texttt{referencias.bib} & [autor] \\
-07/12/2026 & Relatório & Montagem na classe ifes8 e correção do rascunho; rascunho do Capítulo 5; busca de fontes & [autor] \\
-08/12/2026 & Relatório, E1 & Conferência dos Canais 2 e 3 (leitura do site e do boletim; \texttt{src/etapa1.py}, \texttt{src/tabelas\_latex.py}); resumo, abstract, introdução e conclusão; ampliação das interpretações do Capítulo 4; corte de referências & [autor] Verificação: 20 de 20 semanas iguais; números conferidos com \texttt{results/} \\
+30/11/2026 Sonnet 5.5 & Organização (Seção 11) & Resumo do enunciado; estrutura do repositório, \texttt{README.md}, \texttt{requirements.txt} & [autor] \\
+03/12/2026 Sonnet 5.5 e Opus 5.5 & E2--E6, Tabela 1 & Código: \texttt{src/markov.py}, \texttt{tests/test\_markov.py} & [autor] Verificação: \texttt{pytest} reproduz a Tabela 1 com erro $<10^{-6}$ \\
+03/12/2026 Opus 5.5 & Dados, E1--E7 & Código e execução: download e congelamento, \texttt{src/dados.py}, \texttt{src/etapa1.py}--\texttt{etapa7.py}, \texttt{run\_all.py}; sugestão de Vitória & Vitória aceita pelo autor; [autor] \\
+04/12/2026 Opus 5.5 & E8, Censo 2022 & Código e execução: \texttt{src/download\_censo.py}, \texttt{src/etapa8.py}, funções de $G^2$, 2ª ordem e BIC & [autor] Verificação: $G^2$ igual em duas implementações \\
+04/12/2026 Opus 5.5 & Relatório & Geração das tabelas \LaTeX{} (\texttt{src/tabelas\_latex.py}); rascunho dos Capítulos 1 a 4 e 6 (texto e demonstrações), esqueleto do Capítulo 5, Apêndices A e B, \texttt{referencias.bib} & [autor] \\
+07/12/2026 Opus 5.5 & Relatório & Montagem na classe ifes8 e correção do rascunho; rascunho do Capítulo 5; busca de fontes & [autor] \\
+08/12/2026 Opus 5.5 & Relatório, E1 & Conferência dos Canais 2 e 3 (leitura do site e do boletim; \texttt{src/etapa1.py}, \texttt{src/tabelas\_latex.py}); resumo, abstract, introdução e conclusão; ampliação das interpretações do Capítulo 4; corte de referências & [autor] Verificação: 20 de 20 semanas iguais; números conferidos com \texttt{results/} \\
 \bottomrule
 \end{tabular}
 \fonte{Elaborada pelo autor.}
 \end{table}
 
-\paragraph{Trechos do relatório redigidos com IA.} Resumo, \emph{abstract} e Introdução (Cap.~\ref{cap:introducao}); Fundamentação, inclusive as demonstrações das Proposições~\ref{prop:produto} a~\ref{prop:passagem} (Cap.~\ref{cap:fundamentacao}); Dados e método (Cap.~\ref{cap:dados}); Resultados (Cap.~\ref{cap:resultados}); Conclusão (Cap.~\ref{cap:conclusao}). No Capítulo~\ref{cap:discussao}, o rascunho foi redigido com IA a partir dos resultados próprios; os trechos baseados nas fontes são do autor. % autor: indicar as páginas após a compilação final e o que foi reescrito
+\paragraph{Trechos do relatório redigidos com IA, por seção e página.} Todos os capítulos foram redigidos com IA: resumo e \emph{abstract} (páginas pré-textuais); Introdução (p.~\pageref{cap:introducao}); Fundamentação, inclusive as demonstrações das Proposições~\ref{prop:produto} a~\ref{prop:passagem} (a partir da p.~\pageref{cap:fundamentacao}); Dados e método (a partir da p.~\pageref{cap:dados}); Resultados (a partir da p.~\pageref{cap:resultados}); Discussão (a partir da p.~\pageref{cap:discussao}); Conclusão (p.~\pageref{cap:conclusao}); e os apêndices. Na Discussão, o autor leu e resumiu as fontes e deu a sua posição (agir já no amarelo; guardar versões antigas dos dados); a IA conferiu as fontes e redigiu o texto a partir dessas respostas, transcritas em \texttt{IA\_REGISTRO.md}.
 
-\paragraph{Referências sugeridas pela IA.} \citeonline{infodengue-info}, \citeonline{silva2016}. O boletim \citeonline{sesa2023}, de repositório indicado no enunciado, foi localizado pela IA. % autor: confirmar que leu cada uma no original
+\paragraph{Referências sugeridas pela IA.} \citeonline{infodengue-info}, \citeonline{silva2016}. O boletim \citeonline{sesa2023}, de repositório indicado no enunciado, foi localizado pela IA.
 
 \bigskip\noindent\textbf{Termo de responsabilidade}
 

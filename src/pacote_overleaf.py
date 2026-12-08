@@ -4,7 +4,10 @@ Inclui capitulos/, referencias.bib, main.tex, a classe ifes8.cls, as tabelas de 
 e as figuras de results/figuras (em figuras/). Rodar depois de `python run_all.py`.
 """
 # [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – empacotamento do relatório para o Overleaf
+import io
 import zipfile
+
+from PIL import Image
 
 from src import dados as dd
 
@@ -21,7 +24,9 @@ def main():
         for f in sorted((dd.RAIZ / "results" / "latex").glob("*.tex")):
             z.write(f, f"tabelas/{f.name}")
         for f in sorted((dd.RAIZ / "results" / "figuras").glob("*.png")):
-            z.write(f, f"figuras/{f.name}")
+            b = io.BytesIO()  # tons de cinza sem transparência: o Overleaf compila mais rápido
+            Image.open(f).convert("L").save(b, "PNG", optimize=True)
+            z.writestr(f"figuras/{f.name}", b.getvalue())
     print(f"Pacote: {saida} ({len(zipfile.ZipFile(saida).namelist())} arquivos)")
 
 
