@@ -93,3 +93,4 @@
 - Arquivos produzidos pela IA: `data/conferencia/`, trechos de `src/etapa1.py` e `src/tabelas_latex.py`, `relatorio/main.tex`, `relatorio/capitulos/*.tex`, `relatorio/referencias.bib`, `README.md`.
 - O que foi aceito, modificado ou rejeitado: aceito pelo autor em 08/12/2026, após a leitura do relatório ("Li e aceito tudo")
 - Como foi verificado: `pytest` e `run_all.py`; números conferidos com `results/tabelas`.
+- Pedidos posteriores do mesmo dia (texto integral): "Li e aceito tudo"; "Juliano da Silva Marins / adiciona o nome do juliano no trabalho"; "Juliano terminou a revisão"; "juliano revisou tudo". A IA incluiu o segundo integrante no relatório e no README e redigiu o Apêndice C com a contribuição informada por Matheus.
