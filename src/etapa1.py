@@ -5,7 +5,8 @@ Gera:
   duplicatas, transições válidas, semanas por nível, versões do modelo, elegibilidade);
 - results/tabelas/e1_verificacoes.csv (somas e checagens obrigatórias);
 - results/tabelas/e1_conferencia_canal2.csv (10 semanas sorteadas, semente 2026, de Serra e do
-  município escolhido, para conferir no site do InfoDengue; coluna do site preenchida à mão);
+  município escolhido, com o nível lido no site, de data/conferencia/canal2_site.csv);
+- results/tabelas/e1_conferencia_canal3.csv (API contra o boletim da Sesa de 2023);
 - results/figuras/e1_serra_niveis.png e e1_mapa_calor.png (escala de cinza).
 """
 # [IA] Claude Code (claude-opus-5-5) – 2026-12-03 – auditoria da Etapa 1, verificações e figuras
@@ -108,8 +109,30 @@ def sorteio_conferencia():
         idx = np.sort(rng.choice(len(df), size=10, replace=False))
         for i in idx:
             linhas.append({"geocode": g, "SE": int(df["SE"].iat[i]), "data_inicio": df["data"].iat[i].date(),
-                           "nivel_api": int(df["nivel"].iat[i]), "nivel_site": "", "observacao": ""})
-    pd.DataFrame(linhas).to_csv(dd.TABELAS / "e1_conferencia_canal2.csv", index=False)
+                           "nivel_api": int(df["nivel"].iat[i])})
+    site = pd.read_csv(dd.RAIZ / "data" / "conferencia" / "canal2_site.csv")
+    conf = pd.DataFrame(linhas).merge(site, on=["geocode", "SE"], how="left", validate="one_to_one")
+    conf["igual"] = conf["nivel_api"] == conf["nivel_site"]
+    conf.to_csv(dd.TABELAS / "e1_conferencia_canal2.csv", index=False)
+
+
+def conferencia_sesa():
+    """Canal 3: casos da API contra o boletim de fechamento de 2023 da Sesa."""
+    bol = pd.read_csv(dd.RAIZ / "data" / "conferencia" / "canal3_boletim.csv")["valor_boletim"]
+    tot_es, serra4, serra_ano, inc4 = 0, 0, 0, 0.0
+    for _, m in dd.municipios().iterrows():
+        b = pd.read_csv(dd.RAIZ / "data" / "raw" / f"{m.geocode}.csv")
+        tot_es += int(b.loc[b["SE"].between(202301, 202352), "casos"].sum())
+        if m.geocode == dd.SERRA:
+            u = b[b["SE"].between(202349, 202352)]
+            serra4, inc4 = int(u["casos"].sum()), float(u["p_inc100k"].sum())
+            serra_ano = int(b.loc[b["SE"].between(202301, 202352), "casos"].sum())
+    pd.DataFrame([
+        {"item": "ES 2023, casos notificados, SE 1-52", "api": tot_es, "boletim": bol[0]},
+        {"item": "Serra 2023, incidência SE 49-52 por 100 mil", "api": round(inc4, 2), "boletim": bol[1]},
+        {"item": "Serra 2023, casos notificados, SE 49-52", "api": serra4, "boletim": None},
+        {"item": "Serra 2023, casos notificados, SE 1-52", "api": serra_ano, "boletim": None},
+    ]).to_csv(dd.TABELAS / "e1_conferencia_canal3.csv", index=False)
 
 
 def main():
@@ -124,6 +147,7 @@ def main():
     figura_serra()
     figura_mapa_calor(aud)
     sorteio_conferencia()
+    conferencia_sesa()
     esc = aud[aud.geocode == dd.ESCOLHIDO].iloc[0]
     print(f"E1: {len(aud)} municípios; elegíveis: {int(aud.elegivel.sum())}; "
           f"{esc.municipio}: {esc.transicoes_validas} transições, níveis {esc.nivel_1}/{esc.nivel_2}/{esc.nivel_3}/{esc.nivel_4}, elegível={esc.elegivel}")

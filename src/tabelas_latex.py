@@ -60,6 +60,13 @@ def t_e1():
            "tab:e1", ["Unidade", "Semanas", "Lacunas", "Dupl.", "Trans.", "N1", "N2", "N3", "N4"], linhas)
 
 
+    c = pd.read_csv(dd.TABELAS / "e1_conferencia_canal2.csv")
+    s, v = (c[c.geocode == g].reset_index(drop=True) for g in (dd.SERRA, dd.ESCOLHIDO))
+    linhas = [[str(s.SE[i]), str(s.nivel_api[i]), str(s.nivel_site[i]), str(v.SE[i]), str(v.nivel_api[i]), str(v.nivel_site[i])] for i in range(len(s))]
+    tabela("t_e1_canal2", "Conferência das semanas sorteadas (semente 2026): nível nos dados congelados (API) e no site do InfoDengue",
+           "tab:e1-canal2", ["Serra: SE", "API", "Site", "Vitória: SE", "API", "Site"], linhas, "lrrlrr")
+
+
 def t_e2():
     for k, nome in NOMES.items():
         P = pd.read_csv(dd.TABELAS / f"e2_P_{k}.csv", index_col=0).to_numpy()
