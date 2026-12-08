@@ -5,6 +5,7 @@ IFES Campus Serra — Prof. Fidelis Zanetti de Castro. Entrega: 08/12/2026, 23h5
 
 ## Integrantes
 - Matheus Morôni Arçari Barcellos — matrícula 20212bsi0154
+- Juliano da Silva Marins — matrícula 20231bsi0180
 
 ## Objetivo
 Construir, a partir de dados públicos do InfoDengue, as matrizes de transição dos níveis de
@@ -12,8 +13,8 @@ alerta (1 a 4) de Serra, de um segundo município e do ES agregado, e analisar o
 permitem e não permitem afirmar.
 
 ## Município escolhido
-**Vitória (3205309)** — capital do estado, vizinha de Serra na Região Metropolitana e cidade do
-autor. Elegibilidade (≥ 5 semanas em cada nível e ≥ 400 transições válidas) conferida em
+**Vitória (3205309)** — capital do estado, vizinha de Serra na Região Metropolitana e cidade de um dos
+autores. Elegibilidade (≥ 5 semanas em cada nível e ≥ 400 transições válidas) conferida em
 `results/tabelas/e1_auditoria.csv` (coluna `elegivel`).
 
 ## Ambiente e execução

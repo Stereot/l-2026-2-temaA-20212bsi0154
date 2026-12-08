@@ -12,7 +12,7 @@ import pandas as pd
 from src import dados as dd
 
 SAIDA = dd.RAIZ / "results" / "latex"
-FONTE = r"\fonte{Elaborada pelo autor a partir de dados do InfoDengue.}"
+FONTE = r"\fonte{Elaborada pelos autores a partir de dados do InfoDengue.}"
 NOMES = {"serra": "Serra", "vitoria": "Vitória", "es": "ES agregado"}
 
 
@@ -148,7 +148,7 @@ def t_e8():
     c = pd.read_csv(dd.TABELAS / "e8c_top10_pi4.csv")
     linhas = [[r.municipio, f"{int(r.populacao_censo2022):,}".replace(",", "."), f(r.transicoes, 0), f(r.pi4, 3), f(r.lambda2_modulo, 3), f(r.m14, 1)] for _, r in c.iterrows()]
     tabela("t_e8c", "Os dez municípios elegíveis com maior $\\pi_4$", "tab:e8c", ["Município", "População (2022)", "Trans.", "$\\pi_4$", "$|\\lambda_2|$", "$m_{14}$"], linhas,
-           nota=r"\fonte{Elaborada pelo autor a partir de dados do InfoDengue e do Censo 2022 (IBGE).}")
+           nota=r"\fonte{Elaborada pelos autores a partir de dados do InfoDengue e do Censo 2022 (IBGE).}")
 
 
 def main():
