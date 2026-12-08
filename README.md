@@ -26,14 +26,14 @@ python run_all.py
 ```
 
 `run_all.py` confere os hashes de `data/MANIFEST.txt` e regenera tudo a partir de `data/raw/`,
-sem internet. Tempo aproximado: cerca de 15 segundos (Etapas 1 a 8).
+sem internet. Tempo aproximado: cerca de 25 segundos (Etapas 1 a 8).
 
 Os dados foram baixados uma única vez por `python src/download.py` (InfoDengue e lista do IBGE, 03/12/2026) e `python src/download_censo.py` (população do Censo 2022, 04/12/2026) (não rodar de novo:
 o InfoDengue revisa semanas antigas, e um novo download mudaria os hashes).
 
 ## Andamento
 - [x] Núcleo `src/markov.py` + testes da Tabela 1 (`tests/test_markov.py`)
-- [x] E1 Dados: download, auditoria e congelamento (falta conferir as 10 semanas no site e o boletim da Sesa)
+- [x] E1 Dados: download, auditoria, congelamento e conferência (site do InfoDengue e boletim da Sesa)
 - [x] E2 Estimação da matriz
 - [x] E3 Distribuição estacionária (3 métodos)
 - [x] E4 Espectro e convergência
@@ -41,7 +41,7 @@ o InfoDengue revisa semanas antigas, e um novo download mudaria os hashes).
 - [x] E6 Cadeia absorvente
 - [x] E7 Previsão fora da amostra
 - [x] E8 Sazonalidade, 2ª ordem e municípios
-- [ ] Relatório (template ifes8) — rascunho em `relatorio/` (ver `relatorio/README.md`); falta discussão e resumo
+- [x] Relatório (template ifes8) em `relatorio/` (ver `relatorio/README.md`)
 
 ## Figuras e tabelas → arquivo que gera
 
@@ -49,7 +49,7 @@ o InfoDengue revisa semanas antigas, e um novo download mudaria os hashes).
 |---|---|---|
 | Auditoria por município | `results/tabelas/e1_auditoria.csv` | `src/etapa1.py` |
 | Verificações da E1 | `results/tabelas/e1_verificacoes.csv` | `src/etapa1.py` |
-| 10 semanas para conferência (Canal 2) | `results/tabelas/e1_conferencia_canal2.csv` | `src/etapa1.py` |
+| Conferência com os Canais 2 e 3 | `results/tabelas/e1_conferencia_canal2.csv`, `e1_conferencia_canal3.csv` (leituras em `data/conferencia/`) | `src/etapa1.py` |
 | Níveis de Serra no tempo | `results/figuras/e1_serra_niveis.png` | `src/etapa1.py` |
 | Mapa de calor município × ano | `results/figuras/e1_mapa_calor.png`, `results/tabelas/e1_mapa_calor.csv` | `src/etapa1.py` |
 | C, P̂, erros-padrão, Laplace | `results/tabelas/e2_*.csv` | `src/etapa2.py` |

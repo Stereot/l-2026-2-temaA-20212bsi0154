@@ -7,7 +7,7 @@ pip install -r requirements.txt
 pytest
 python run_all.py
 \end{verbatim}
-O \texttt{run\_all.py} confere os hashes de \texttt{data/MANIFEST.txt}, executa as Etapas 1 a 8 sem acesso à internet (cerca de 25 segundos) e regenera \texttt{results/tabelas}, \texttt{results/figuras} e \texttt{results/latex}.
+O \texttt{run\_all.py} confere os hashes de \texttt{data/MANIFEST.txt}, executa as Etapas 1 a 8 sem acesso à internet (cerca de 25 segundos) e regenera \texttt{results/tabelas}, \texttt{results/figuras} e \texttt{results/latex}. A Tabela~\ref{tab:rastreio} relaciona cada resultado ao arquivo que o gera.
 
 \begin{table}[htbp]
 \centering
@@ -18,7 +18,8 @@ O \texttt{run\_all.py} confere os hashes de \texttt{data/MANIFEST.txt}, executa 
 Resultado & Arquivo de \texttt{results/} & Script \\
 \midrule
 Tabela~\ref{tab:e1}, Figuras~\ref{fig:e1-serra} e~\ref{fig:e1-mapa} & \texttt{e1\_auditoria.csv}, \texttt{e1\_*.png} & \texttt{src/etapa1.py} \\
-Tabelas~\ref{tab:e2-serra}--\ref{tab:e2-es} & \texttt{e2\_P\_*.csv}, \texttt{e2\_erro\_padrao\_*.csv} & \texttt{src/etapa2.py} \\
+Tabela~\ref{tab:e1-canal2} & \texttt{e1\_conferencia\_canal2.csv} & \texttt{src/etapa1.py} \\
+Tabelas~\ref{tab:e2-serra}--\ref{tab:e2-es}, Figura~\ref{fig:e2-mapas} & \texttt{e2\_*.csv}, \texttt{e2\_mapa\_P\_*.png} & \texttt{src/etapa2.py} \\
 Tabela~\ref{tab:e3} & \texttt{e3\_estacionaria.csv} & \texttt{src/etapa3.py} \\
 Tabela~\ref{tab:e4}, Figura~\ref{fig:e4-conv} & \texttt{e4\_espectro.csv}, \texttt{e4\_convergencia.png} & \texttt{src/etapa4.py} \\
 Tabelas~\ref{tab:e5-perm} e~\ref{tab:e5-pass}, Figura~\ref{fig:e5-corridas} & \texttt{e5\_*.csv}, \texttt{e5\_corridas\_nivel4\_*.png} & \texttt{src/etapa5.py} \\

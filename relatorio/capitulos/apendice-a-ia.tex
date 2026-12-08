@@ -1,7 +1,7 @@
 % [IA] Claude Code (claude-opus-5-5) – 2026-12-04 – estrutura do Apêndice A preenchida com o IA_REGISTRO.md; o autor completa as colunas de revisão e assina o termo
 \chapter{Declaração de uso de inteligência artificial}\label{ap:ia}
 
-Foi usada a ferramenta Claude Code (Anthropic), com os modelos Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}) e Claude Opus 5.5 (\texttt{claude-opus-5-5}). O registro completo, com os prompts em texto integral, está em \texttt{IA\_REGISTRO.md}, no repositório; o código produzido com IA está entre os marcadores \texttt{\# [IA]} e \texttt{\# [/IA]}, e os trechos do relatório, entre comentários \texttt{\% [IA]} e \texttt{\% [/IA]} no código-fonte \LaTeX.
+Foi usada a ferramenta Claude Code (Anthropic), com os modelos Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}) e Claude Opus 5.5 (\texttt{claude-opus-5-5}). O registro completo, com os prompts em texto integral, está em \texttt{IA\_REGISTRO.md}, no repositório; a Tabela~\ref{tab:ia} resume os usos; o código produzido com IA está entre os marcadores \texttt{\# [IA]} e \texttt{\# [/IA]}, e os trechos do relatório, entre comentários \texttt{\% [IA]} e \texttt{\% [/IA]} no código-fonte \LaTeX.
 
 \begin{table}[htbp]
 \centering
@@ -17,18 +17,19 @@ Data & Etapa / seção & Finalidade e produto & Aceito, modificado, rejeitado e 
 04/12/2026 & E8, Censo 2022 & Código e execução: \texttt{src/download\_censo.py}, \texttt{src/etapa8.py}, funções de $G^2$, 2ª ordem e BIC & [autor] Verificação: $G^2$ igual em duas implementações \\
 04/12/2026 & Relatório & Geração das tabelas \LaTeX{} (\texttt{src/tabelas\_latex.py}); rascunho dos Capítulos 1 a 4 e 6 (texto e demonstrações), esqueleto do Capítulo 5, Apêndices A e B, \texttt{referencias.bib} & [autor] \\
 07/12/2026 & Relatório & Montagem na classe ifes8 e correção do rascunho; rascunho do Capítulo 5; busca de fontes & [autor] \\
+08/12/2026 & Relatório, E1 & Conferência dos Canais 2 e 3 (leitura do site e do boletim; \texttt{src/etapa1.py}, \texttt{src/tabelas\_latex.py}); resumo, abstract, introdução e conclusão; ampliação das interpretações do Capítulo 4; corte de referências & [autor] Verificação: 20 de 20 semanas iguais; números conferidos com \texttt{results/} \\
 \bottomrule
 \end{tabular}
 \fonte{Elaborada pelo autor.}
 \end{table}
 
-\paragraph{Trechos do relatório redigidos com IA.} Introdução (Cap.~\ref{cap:introducao}); Fundamentação, inclusive as demonstrações das Proposições~\ref{prop:produto} a~\ref{prop:passagem} (Cap.~\ref{cap:fundamentacao}); Dados e método (Cap.~\ref{cap:dados}); Resultados (Cap.~\ref{cap:resultados}); Conclusão (Cap.~\ref{cap:conclusao}). No Capítulo~\ref{cap:discussao}, o rascunho foi redigido com IA a partir dos resultados próprios; os trechos baseados nas fontes são do autor. % autor: indicar as páginas após a compilação final e o que foi reescrito
+\paragraph{Trechos do relatório redigidos com IA.} Resumo, \emph{abstract} e Introdução (Cap.~\ref{cap:introducao}); Fundamentação, inclusive as demonstrações das Proposições~\ref{prop:produto} a~\ref{prop:passagem} (Cap.~\ref{cap:fundamentacao}); Dados e método (Cap.~\ref{cap:dados}); Resultados (Cap.~\ref{cap:resultados}); Conclusão (Cap.~\ref{cap:conclusao}). No Capítulo~\ref{cap:discussao}, o rascunho foi redigido com IA a partir dos resultados próprios; os trechos baseados nas fontes são do autor. % autor: indicar as páginas após a compilação final e o que foi reescrito
 
-\paragraph{Referências sugeridas pela IA.} \citeonline{wilson1927}, \citeonline{lapack1999}, \citeonline{numpy2020}, \citeonline{scipy2020}, \citeonline{infodengue-info}, \citeonline{silva2016}. % autor: confirmar que leu cada uma no original
+\paragraph{Referências sugeridas pela IA.} \citeonline{infodengue-info}, \citeonline{silva2016}. O boletim \citeonline{sesa2023}, de repositório indicado no enunciado, foi localizado pela IA. % autor: confirmar que leu cada uma no original
 
 \bigskip\noindent\textbf{Termo de responsabilidade}
 
-Declaro que as informações acima são completas e verdadeiras, que revisei todo o conteúdo produzido com auxílio de IA e que sou capaz de explicar o código, as demonstrações e os resultados deste trabalho.
+Declaro que as informações acima são completas e verdadeiras, que compreendo integralmente o conteúdo entregue, inclusive o código, as demonstrações e os resultados produzidos com auxílio de IA, e que respondo por seus erros.
 
 \vspace{1.5cm}
 \begin{center}

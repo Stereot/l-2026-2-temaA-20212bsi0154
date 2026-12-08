@@ -7,9 +7,13 @@ Os dados analisados vêm da API pública do InfoDengue \cite{infodengue-api}, co
 
 Como o InfoDengue revisa semanas antigas, os dados foram baixados uma única vez pelo script \texttt{src/download.py} (3 de dezembro de 2026, das 10h51 às 10h54) e pelo \texttt{src/download\_censo.py} (4 de dezembro de 2026). Os arquivos brutos foram gravados sem edição em \texttt{data/raw/}, e o arquivo \texttt{data/MANIFEST.txt} registra data e hora, URL, número de linhas e hash SHA-256 de cada um. O \texttt{run\_all.py} confere esses hashes antes de qualquer cálculo e não acessa a internet. Para que o Git não altere os bytes (conversão de fim de linha), os dados estão marcados como binários em \texttt{.gitattributes}.
 
-% PENDENTE (autor): conferência pelos Canais 2 e 3.
-% Canal 2: preencher a coluna nivel_site de results/tabelas/e1_conferencia_canal2.csv (10 semanas sorteadas com semente 2026 para Serra e 10 para Vitória) e resumir aqui as divergências.
-% Canal 3: comparar o total anual de casos de Serra na API com o boletim de fechamento da Sesa de um ano escolhido e discutir as definições.
+\section{Conferência com os Canais 2 e 3}
+
+Pelo Canal 2, o nível de 10 semanas sorteadas (semente 2026) de Serra e 10 de Vitória foi comparado, em 8 de dezembro de 2026, com o exibido nas páginas dos municípios no InfoDengue. As 20 semanas coincidem (Tabela~\ref{tab:e1-canal2}). Não houve divergência a explicar, mas o site e a API vêm da mesma fonte: a conferência testa o download e a leitura dos arquivos, e não a qualidade do dado.
+
+\input{tabelas/t_e1_canal2}
+
+Pelo Canal 3, escolheu-se 2023. O boletim de fechamento da Sesa \cite{sesa2023} não publica o total anual por município, o que também ocorre nos de 2022, 2024 e 2025; por isso, o total de Serra na API (25.936 casos em 2023) não pôde ser comparado diretamente, e usaram-se os dois números comparáveis. No estado, o boletim traz 191.131 casos notificados e a soma dos 78 municípios na API dá 192.209, diferença de 0,6\%. Em Serra, a incidência acumulada nas semanas 49 a 52 é de 93,13 por 100 mil habitantes no boletim e de 85,28 na API, 8\% menor. A ordem de grandeza confere. As diferenças são esperadas: a API foi consultada três anos depois e inclui notificações tardias e revisões, e as incidências podem usar populações diferentes (a API adota 546.405 habitantes para Serra). A definição também muda: em 2023 o boletim conta casos notificados; em 2024 e 2025, casos prováveis, isto é, confirmados e em investigação, de modo que os boletins não são comparáveis entre si sem cuidado.
 
 \section{Tratamento}
 

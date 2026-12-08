@@ -15,11 +15,11 @@ com $P=(p_{ij})$ independente de $t$. Uma \emph{matriz estocástica} (por linhas
 \end{equation}
 A ordem dos fatores decorre da convenção: a distribuição é um vetor-linha e cada linha de $P$ é a distribuição do próximo estado condicionada ao estado atual; o produto $\pi^{(t)}P$ combina essas linhas com pesos $\pi^{(t)}_i$.
 
-\paragraph{Estimação.} Se $n_{ij}$ é o número de transições observadas de $i$ para $j$ e $n_i=\sum_j n_{ij}$, a log-verossimilhança é $\ell(P)=\sum_{i,j}n_{ij}\ln p_{ij}$. Maximizando cada linha sob a restrição $\sum_j p_{ij}=1$ (multiplicadores de Lagrange), obtém-se $\hat p_{ij}=n_{ij}/n_i$, com erro-padrão aproximado $\sqrt{\hat p_{ij}(1-\hat p_{ij})/n_i}$ \cite{anderson1957}. A suavização de Laplace usa $\hat p^{(\alpha)}_{ij}=(n_{ij}+\alpha)/(n_i+4\alpha)$.
+\paragraph{Estimação.} Se $n_{ij}$ é o número de transições observadas de $i$ para $j$ e $n_i=\sum_j n_{ij}$, a log-verossimilhança é $\ell(P)=\sum_{i,j}n_{ij}\ln p_{ij}$. Maximizando cada linha sob a restrição $\sum_j p_{ij}=1$ (multiplicadores de Lagrange), obtém-se $\hat p_{ij}=n_{ij}/n_i$, com erro-padrão aproximado $\sqrt{\hat p_{ij}(1-\hat p_{ij})/n_i}$. A suavização de Laplace usa $\hat p^{(\alpha)}_{ij}=(n_{ij}+\alpha)/(n_i+4\alpha)$.
 
 \paragraph{Distribuição estacionária.} É o vetor-linha $\pi\ge 0$ com $\pi P=\pi$ e $\pi\mathbf{1}=1$. Transpondo, $(P^\top-I)\pi^\top=0$: um sistema homogêneo singular (as colunas de $P^\top-I$ somam zero), que se torna determinado ao substituir uma de suas equações pela normalização $\sum_i\pi_i=1$.
 
-\paragraph{Perron--Frobenius.} Uma matriz não negativa $P$ é \emph{primitiva} se existe $k$ com $P^k>0$ entrada a entrada; nesse caso, para $n$ estados, vale $k\le (n-1)^2+1$ (limite de Wielandt). Se $P$ é estocástica e primitiva, então $\lambda_1=1$ é autovalor simples, os demais satisfazem $|\lambda|<1$, $\pi$ é única e positiva e $\pi^{(0)}P^t\to\pi$ para qualquer $\pi^{(0)}$; se $P$ é diagonalizável, $\|\pi^{(0)}P^t-\pi\|=O(|\lambda_2|^t)$, em que $|\lambda_2|$ é o segundo maior módulo do espectro \cite{levin2017}. A \emph{meia-vida} $n_{1/2}=\ln(1/2)/\ln|\lambda_2|$ é o número de semanas para que esse termo dominante caia à metade.
+\paragraph{Perron--Frobenius.} Uma matriz não negativa $P$ é \emph{primitiva} se existe $k$ com $P^k>0$ entrada a entrada; nesse caso, para $n$ estados, vale $k\le (n-1)^2+1$ (limite de Wielandt). Se $P$ é estocástica e primitiva, então $\lambda_1=1$ é autovalor simples, os demais satisfazem $|\lambda|<1$, $\pi$ é única e positiva e $\pi^{(0)}P^t\to\pi$ para qualquer $\pi^{(0)}$; se $P$ é diagonalizável, $\|\pi^{(0)}P^t-\pi\|=O(|\lambda_2|^t)$, em que $|\lambda_2|$ é o segundo maior módulo do espectro (Proposição~\ref{prop:decomposicao}). A \emph{meia-vida} $n_{1/2}=\ln(1/2)/\ln|\lambda_2|$ é o número de semanas para que esse termo dominante caia à metade.
 
 \section{Proposições}
 
@@ -39,7 +39,9 @@ De $P\mathbf{1}=\mathbf{1}$, o vetor $\mathbf{1}\ne 0$ é autovetor (à direita)
 
 \begin{proposicao}\label{prop:decomposicao}
 Se $\pi P=\pi$, $\pi\mathbf{1}=1$ e $P=V\Lambda V^{-1}$ com $\lambda_1=1$ simples, então, para qualquer distribuição $\pi^{(0)}$,
-\[\pi^{(0)}P^t-\pi=\sum_{k\ge 2}c_k\lambda_k^t\,w_k^\top,\]
+\begin{equation}\label{eq:decomposicao}
+\pi^{(0)}P^t-\pi=\sum_{k\ge 2}c_k\lambda_k^t\,w_k^\top,
+\end{equation}
 em que $w_k^\top$ é a $k$-ésima linha de $V^{-1}$ (autovetor à esquerda de $\lambda_k$) e $c_k=\pi^{(0)}v_k$, com $v_k$ a $k$-ésima coluna de $V$.
 \end{proposicao}
 \begin{proof}
@@ -53,7 +55,7 @@ Se $\|Q^m\|_\infty<1$ para algum $m\ge 1$, então $I-Q$ é invertível e $(I-Q)^
 Sejam $c=\|Q^m\|_\infty<1$ e $M=\max_{0\le r<m}\|Q^r\|_\infty$. Escrevendo $k=qm+r$ com $0\le r<m$, a submultiplicatividade da norma dá $\|Q^k\|_\infty\le\|Q^m\|_\infty^q\|Q^r\|_\infty\le Mc^q$. Cada valor de $q$ aparece para $m$ valores de $k$, logo $\sum_k\|Q^k\|_\infty\le mM\sum_q c^q<\infty$: a série converge absolutamente para uma matriz $S$, e $Q^k\to 0$. Para as somas parciais $S_K=\sum_{k=0}^KQ^k$ vale a soma telescópica $(I-Q)S_K=I-Q^{K+1}$. Fazendo $K\to\infty$, $(I-Q)S=I$. Como as matrizes são quadradas, $S=(I-Q)^{-1}$.
 \end{proof}
 
-Na cadeia absorvente, $Q$ é o bloco dos estados transientes; $N=(I-Q)^{-1}$ tem entrada $N_{ij}=\sum_{k\ge0}(Q^k)_{ij}$, a soma das probabilidades de estar em $j$ em cada passo $k$, isto é, o número esperado de visitas a $j$ partindo de $i$ antes da absorção \cite{kemeny1960,grinstead1997}. Daí $t=N\mathbf{1}$ (tempo médio até a absorção), $\mathrm{Var}=(2N-I)t-t\circ t$ e $B=NR$ (probabilidades de absorção).
+Na cadeia absorvente, $Q$ é o bloco dos estados transientes; $N=(I-Q)^{-1}$ tem entrada $N_{ij}=\sum_{k\ge0}(Q^k)_{ij}$, a soma das probabilidades de estar em $j$ em cada passo $k$, isto é, o número esperado de visitas a $j$ partindo de $i$ antes da absorção \cite{grinstead1997}. Daí $t=N\mathbf{1}$ (tempo médio até a absorção), $\mathrm{Var}=(2N-I)t-t\circ t$ e $B=NR$ (probabilidades de absorção).
 
 \begin{proposicao}\label{prop:passagem}
 Em uma cadeia finita irredutível, os tempos médios de primeira passagem satisfazem
@@ -68,11 +70,11 @@ Seja $T_j=\min\{t\ge 1: X_t=j\}$ e $m_{ij}=\mathbb{E}[T_j\mid X_0=i]$, finito nu
 
 \section{Métodos numéricos}\label{sec:metodos}
 
-\paragraph{Sistemas lineares.} \texttt{numpy.linalg.solve} chama a rotina \texttt{gesv} do LAPACK, que fatora $A=PLU$ por eliminação gaussiana com pivotamento parcial e resolve dois sistemas triangulares \cite{lapack1999,numpy2020}. É usada para $\pi$ (sistema com a normalização), para cada coluna da matriz $M$ (sistemas $3\times 3$ com $I-P_{-j}$) e para $N$. \texttt{numpy.linalg.inv} usa a mesma fatoração (\texttt{getrf}/\texttt{getri}).
+\paragraph{Sistemas lineares.} \texttt{numpy.linalg.solve} chama a rotina \texttt{gesv} do LAPACK, que fatora $A=PLU$ por eliminação gaussiana com pivotamento parcial e resolve dois sistemas triangulares. É usada para $\pi$ (sistema com a normalização), para cada coluna da matriz $M$ (sistemas $3\times 3$ com $I-P_{-j}$) e para $N$. \texttt{numpy.linalg.inv} usa a mesma fatoração (\texttt{getrf}/\texttt{getri}).
 
 \paragraph{Autovalores.} \texttt{numpy.linalg.eig} chama \texttt{geev}: reduz a matriz à forma de Hessenberg por transformações de Householder e aplica o algoritmo QR com deslocamentos até a forma de Schur; os autovetores vêm da forma triangular. $\pi$ é obtido como autovetor de $\hat P^\top$ associado ao autovalor mais próximo de 1, normalizado para soma 1.
 
 \paragraph{Métodos escritos explicitamente.} O método das potências itera $\pi^{(k+1)}=\pi^{(k)}\hat P$ até $\|\pi^{(k+1)}-\pi^{(k)}\|_1<10^{-12}$; pela Proposição~\ref{prop:decomposicao}, o erro decai como $|\lambda_2|^k$, de modo que o número de iterações cresce com $|\lambda_2|$. As potências $\hat P^n$ são calculadas por quadrados sucessivos (expansão binária de $n$, $O(\log n)$ produtos) e comparadas com $V\Lambda^nV^{-1}$; a precisão desta última depende de $\kappa_1(V)=\|V\|_1\|V^{-1}\|_1$. A série de Neumann é somada termo a termo.
 
-\paragraph{Testes estatísticos.} A homogeneidade sazonal usa a razão de verossimilhança $G^2$ \cite{anderson1957}; a segunda implementação aplica \texttt{scipy.stats.chi2\_contingency} com \texttt{lambda\_="log-likelihood"} a cada linha (tabela grupo $\times$ destino) e soma estatísticas e graus de liberdade \cite{scipy2020}. Intervalos de 95\% para proporções usam o método de Wilson \cite{wilson1927}. As previsões são avaliadas pela pontuação de Brier multicategoria \cite{brier1950} e pela pontuação logarítmica.
+\paragraph{Testes estatísticos.} A homogeneidade sazonal usa a razão de verossimilhança $G^2$; a segunda implementação aplica \texttt{scipy.stats.chi2\_contingency} com \texttt{lambda\_="log-likelihood"} a cada linha (tabela grupo $\times$ destino) e soma estatísticas e graus de liberdade. Intervalos de 95\% para proporções usam o método de Wilson. As previsões são avaliadas pela pontuação de Brier multicategoria e pela pontuação logarítmica.
 % [/IA]

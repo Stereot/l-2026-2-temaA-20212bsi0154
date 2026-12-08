@@ -83,3 +83,13 @@
 - Fonte InfoDengue, página "Sobre nós" (07/12; sugerida pela IA porque o artigo de Codeço et al. não abriu): o autor leu e resumiu: "Incidencia crescente, ao menos 2 semanas com Rt > 1, mas dentro dos niveis históricos". A explicação para a ausência de transições 4→3 é inferência da IA, apresentada como plausível.
 - Fonte Silva et al. (2016), sugerida pela IA (07/12): o autor consultou o artigo e resumiu: "cada 20 pacientes identificados somente um tinha reportado ao SINAN tendo dengue". A IA conferiu no original, acrescentou as ressalvas e a ligação com as semanas verdes e redigiu o trecho.
 - Fonte Grinstead e Snell (07/12; referência [13] do enunciado): o autor localizou e enviou o Teorema 11.13 (Fundamental Limit Theorem for Regular Chains). A IA redigiu a frase que o usa.
+
+## 8. 08/12/2026 — conferência dos dados e fechamento do relatório
+- Ferramenta/modelo: Claude Code (Claude Opus 5.5, `claude-opus-5-5`), com navegador embutido e um subagente de leitura de páginas.
+- Etapa/seção: E1 (Canais 2 e 3), relatório.
+- Finalidade: execução, código, redação e busca de fontes.
+- Prompt (texto integral): "vamos terminar"
+- Resumo das respostas: a IA leu no site do InfoDengue o nível das 20 semanas sorteadas (todas iguais às da API) e os boletins de fechamento da Sesa de 2022 a 2025 (nenhum traz o total anual por município; comparou-se 2023 pelo total do estado e pela incidência de Serra nas quatro últimas semanas). Redigiu o resumo, o abstract, a introdução, a conclusão, a seção 3.2 e parágrafos de interpretação em todas as seções do Capítulo 4 (E1 a E8). Retirou as referências que o autor não consultou (Anderson e Goodman, Kemeny e Snell, Levin et al., Wilson, Brier, LAPACK, NumPy, SciPy).
+- Arquivos produzidos pela IA: `data/conferencia/`, trechos de `src/etapa1.py` e `src/tabelas_latex.py`, `relatorio/main.tex`, `relatorio/capitulos/*.tex`, `relatorio/referencias.bib`, `README.md`.
+- O que foi aceito, modificado ou rejeitado: (preencher após revisão do autor)
+- Como foi verificado: `pytest` e `run_all.py`; números conferidos com `results/tabelas`.
