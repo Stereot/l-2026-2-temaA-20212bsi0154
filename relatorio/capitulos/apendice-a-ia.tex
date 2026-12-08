@@ -11,13 +11,13 @@ Foi usada a ferramenta Claude Code (Anthropic), com os modelos Claude Sonnet 5.5
 \toprule
 Data e modelo & Etapa / seção & Finalidade e produto & Aceito, modificado, rejeitado e verificação \\
 \midrule
-30/11/2026 Sonnet 5.5 & Organização (Seção 11) & Resumo do enunciado; estrutura do repositório, \texttt{README.md}, \texttt{requirements.txt} & [autor] \\
-03/12/2026 Sonnet 5.5 e Opus 5.5 & E2--E6, Tabela 1 & Código: \texttt{src/markov.py}, \texttt{tests/test\_markov.py} & [autor] Verificação: \texttt{pytest} reproduz a Tabela 1 com erro $<10^{-6}$ \\
-03/12/2026 Opus 5.5 & Dados, E1--E7 & Código e execução: download e congelamento, \texttt{src/dados.py}, \texttt{src/etapa1.py}--\texttt{etapa7.py}, \texttt{run\_all.py}; sugestão de Vitória & Vitória aceita pelo autor; [autor] \\
-04/12/2026 Opus 5.5 & E8, Censo 2022 & Código e execução: \texttt{src/download\_censo.py}, \texttt{src/etapa8.py}, funções de $G^2$, 2ª ordem e BIC & [autor] Verificação: $G^2$ igual em duas implementações \\
-04/12/2026 Opus 5.5 & Relatório & Geração das tabelas \LaTeX{} (\texttt{src/tabelas\_latex.py}); rascunho dos Capítulos 1 a 4 e 6 (texto e demonstrações), esqueleto do Capítulo 5, Apêndices A e B, \texttt{referencias.bib} & [autor] \\
-07/12/2026 Opus 5.5 & Relatório & Montagem na classe ifes8 e correção do rascunho; rascunho do Capítulo 5; busca de fontes & [autor] \\
-08/12/2026 Opus 5.5 & Relatório, E1 & Conferência dos Canais 2 e 3 (leitura do site e do boletim; \texttt{src/etapa1.py}, \texttt{src/tabelas\_latex.py}); resumo, abstract, introdução e conclusão; ampliação das interpretações do Capítulo 4; corte de referências & [autor] Verificação: 20 de 20 semanas iguais; números conferidos com \texttt{results/} \\
+30/11/2026 Sonnet 5.5 & Organização (Seção 11) & Resumo do enunciado; estrutura do repositório, \texttt{README.md}, \texttt{requirements.txt} & Aceito pelo autor \\
+03/12/2026 Sonnet 5.5 e Opus 5.5 & E2--E6, Tabela 1 & Código: \texttt{src/markov.py}, \texttt{tests/test\_markov.py} & Aceito pelo autor. Verificação: \texttt{pytest} reproduz a Tabela 1 com erro $<10^{-6}$ \\
+03/12/2026 Opus 5.5 & Dados, E1--E7 & Código e execução: download e congelamento, \texttt{src/dados.py}, \texttt{src/etapa1.py}--\texttt{etapa7.py}, \texttt{run\_all.py}; sugestão de Vitória & Vitória e demais itens aceitos pelo autor. Verificação: hashes SHA-256 e checagens de cada etapa \\
+04/12/2026 Opus 5.5 & E8, Censo 2022 & Código e execução: \texttt{src/download\_censo.py}, \texttt{src/etapa8.py}, funções de $G^2$, 2ª ordem e BIC & Aceito pelo autor. Verificação: $G^2$ igual em duas implementações \\
+04/12/2026 Opus 5.5 & Relatório & Geração das tabelas \LaTeX{} (\texttt{src/tabelas\_latex.py}); rascunho dos Capítulos 1 a 4 e 6 (texto e demonstrações), esqueleto do Capítulo 5, Apêndices A e B, \texttt{referencias.bib} & Modificado em 07 e 08/12 (erros corrigidos, textos refeitos, referências não consultadas retiradas); versão final lida e aceita pelo autor \\
+07/12/2026 Opus 5.5 & Relatório & Montagem na classe ifes8 e correção do rascunho; rascunho do Capítulo 5; busca de fontes & Aceito pelo autor, que leu e resumiu as fontes da Discussão \\
+08/12/2026 Opus 5.5 & Relatório, E1 & Conferência dos Canais 2 e 3 (leitura do site e do boletim; \texttt{src/etapa1.py}, \texttt{src/tabelas\_latex.py}); resumo, abstract, introdução e conclusão; ampliação das interpretações do Capítulo 4; corte de referências & Aceito pelo autor. Verificação: 20 de 20 semanas iguais; números conferidos com \texttt{results/} \\
 \bottomrule
 \end{tabular}
 \fonte{Elaborada pelo autor.}
@@ -35,6 +35,6 @@ Declaro que as informações acima são completas e verdadeiras, que compreendo 
 \begin{center}
 \rule{8cm}{0.4pt}\\
 Matheus Morôni Arçari Barcellos --- matrícula 20212bsi0154\\
-Serra, \rule{1cm}{0.4pt} de dezembro de 2026
+Serra, 8 de dezembro de 2026
 \end{center}
 % [/IA]
